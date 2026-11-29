@@ -29,7 +29,7 @@ export const PUBLISHER = {
  * The one switch for downloads. While false, the header's button says "Coming soon" and no link to the DMG is on
  * the page. Set it to true when the app is ready for everyone.
  */
-export const DOWNLOADS_OPEN = false
+export const DOWNLOADS_OPEN = true
 
 /** The DMG's link while `downloadsOpen`, otherwise null so the page carries no link */
 export function downloadUrlFor(downloadsOpen: boolean, dmgUrl: string = release.dmgUrl): string | null {
@@ -82,7 +82,7 @@ export type PlanId = 'monthly' | 'semester' | 'yearly'
  * The one switch for selling. While false, every plan shows "Coming soon" and no payment link is
  * on the page. Set it to true once the app release that takes licence keys is out.
  */
-export const SALES_OPEN = false
+export const SALES_OPEN = true
 
 /**
  * Stripe payment links; each sends the buyer back to the thank-you page with the session id. They
@@ -90,9 +90,9 @@ export const SALES_OPEN = false
  * commit that sets SALES_OPEN to true.
  */
 export const CHECKOUT_LINKS: Record<PlanId, string | null> = {
-  monthly: null,
-  semester: null,
-  yearly: null,
+  monthly: 'https://buy.stripe.com/fZueVd3j7a2b4Pn48TfMA05',
+  semester: 'https://buy.stripe.com/cNicN51aZ0rB1DbeNxfMA06',
+  yearly: 'https://buy.stripe.com/8x2fZh5rf4HRchP5cXfMA07',
 }
 
 /** Stripe's customer portal: buyers sign in with their email to change card or cancel; the app opens the same page */
