@@ -4,6 +4,7 @@ import { ROUTES } from '../../routes'
 import {
   CUSTOMER_PORTAL_URL,
   LICENCE,
+  MEDIATOR,
   PRICING,
   PROVIDERS,
   PUBLISHER,
@@ -198,6 +199,15 @@ export const TERMS_OF_USE: LegalDocument = {
             courts there.
           </p>
           <p>Questions about these terms: {SITE.contactEmail}.</p>
+          <p>
+            If you are a consumer and our answer to your complaint does not satisfy you, or we do not answer, you can
+            use consumer mediation free of charge with {MEDIATOR.name}, {MEDIATOR.address}, phone {MEDIATOR.phone},
+            email {MEDIATOR.email}, online at{' '}
+            <TextLink inline href={MEDIATOR.website}>
+              {MEDIATOR.website}
+            </TextLink>
+            .
+          </p>
         </>
       ),
     },

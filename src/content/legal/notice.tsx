@@ -14,7 +14,7 @@ export const LEGAL_NOTICE: LegalDocument = {
           <p>
             This website and the Lectern app are published by {PUBLISHER.tradingName}, {PUBLISHER.legalForm}.
           </p>
-          <p>SIREN: {PUBLISHER.siren}.</p>
+          <p>SIREN: {PUBLISHER.siren}. SIRET: {PUBLISHER.siret}.</p>
           <p>Address: {PUBLISHER.address}.</p>
           <p>Contact: {SITE.contactEmail}.</p>
           <p>Director of publication: {PUBLISHER.name}.</p>
