@@ -21,6 +21,7 @@ export const PUBLISHER = {
   tradingName: 'Luca Martinet EI',
   legalForm: 'entrepreneur individuel (sole trader) registered in France',
   siren: '131 955 395',
+  siret: '131 955 395 00010',
   address: '377 rue du Riondel, 01210 Ornex, France',
 } as const
 
@@ -134,7 +135,16 @@ export const PURCHASE_RECORD_YEARS = 10
 /** How long emails to us are kept; the owner's choice */
 export const EMAIL_RETENTION = '3 years after the last reply'
 
-export const LEGAL_UPDATED = '8 November 2026'
+/** The consumer mediator the publisher joined (code de la consommation L612-1, L616-1), as CM2C asks it be shown */
+export const MEDIATOR = {
+  name: 'CM2C (Centre de la Médiation de la Consommation de Conciliateurs de Justice)',
+  address: '49 rue de Ponthieu, 75008 Paris, France',
+  phone: '+33 1 89 47 00 14',
+  website: 'https://www.cm2c.net/declarer-un-litige.php',
+  email: 'litiges@cm2c.net',
+} as const
+
+export const LEGAL_UPDATED = '29 November 2026'
 
 const META_SEPARATOR = ' · '
 
