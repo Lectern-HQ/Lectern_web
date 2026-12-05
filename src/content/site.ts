@@ -26,15 +26,21 @@ export const PUBLISHER = {
 } as const
 
 /**
- * The one switch for downloads. While false, the header's button says "Coming soon" and no link to the DMG is on
- * the page. Set it to true when the app is ready for everyone.
+ * The one switch for downloads. While false, the header's button says "Coming soon" and no link to the DMG or the
+ * Windows installer is on the page. Set it to true when the app is ready for everyone.
  */
 export const DOWNLOADS_OPEN = true
 
-/** The DMG's link while `downloadsOpen`, otherwise null so the page carries no link */
-export function downloadUrlFor(downloadsOpen: boolean, dmgUrl: string = release.dmgUrl): string | null {
-  return downloadsOpen ? dmgUrl : null
+/** A download's link while `downloadsOpen`, otherwise null so the page carries no link */
+export function downloadUrlFor(downloadsOpen: boolean, url: string | null = release.dmgUrl): string | null {
+  return downloadsOpen ? url : null
 }
+
+/** Size of the Mac DMG in MB, shown on its requirement line; set it at each release, null leaves it out */
+export const MAC_DOWNLOAD_MB: number | null = null
+
+/** Size of the Windows installer in MB, shown on its requirement line; set it at each release, null leaves it out */
+export const WINDOWS_DOWNLOAD_MB: number | null = null
 
 /** The DMG's SHA-256 while `downloadsOpen`, otherwise null so the page shows no hash for a file it does not offer */
 export function downloadSha256For(downloadsOpen: boolean, dmgSha256: string = release.dmgSha256): string | null {
@@ -45,11 +51,14 @@ export function downloadSha256For(downloadsOpen: boolean, dmgSha256: string = re
 export const RELEASE = {
   version: release.version,
   publishedAt: release.publishedAt,
+  /** The Mac DMG */
   downloadUrl: downloadUrlFor(DOWNLOADS_OPEN),
-  /** So a download can be checked against the release */
+  /** So a download of the DMG can be checked against the release */
   downloadSha256: downloadSha256For(DOWNLOADS_OPEN),
+  /** The feed's Windows installer, null while the published release has none */
+  windowsUrl: downloadUrlFor(DOWNLOADS_OPEN, release.windowsUrl),
   minMacOS: '13 Ventura',
-  chip: 'Apple Silicon',
+  windows: '64-bit Windows 10 or 11',
 } as const
 
 export const SPEECH_MODEL = {
@@ -67,9 +76,9 @@ export const PRICING = {
   monthly: appPlan('monthly').amount,
   semester: appPlan('semester').amount,
   yearly: appPlan('yearly').amount,
-  /** Macs one licence covers */
+  /** Computers (Mac or Windows) one licence covers */
   macsPerLicence: APP_PLANS.licence.macsPerKey,
-  /** Macs one licence may free on the Your Macs page in a year; the licence service applies it */
+  /** Computers one licence may free on the Your computers page in a year; the licence service applies it */
   remoteFreesPerYear: APP_PLANS.licence.freesPerYear,
 } as const
 
@@ -144,7 +153,7 @@ export const MEDIATOR = {
   email: 'litiges@cm2c.net',
 } as const
 
-export const LEGAL_UPDATED = '29 November 2026'
+export const LEGAL_UPDATED = '5 December 2026'
 
 const META_SEPARATOR = ' · '
 
@@ -153,14 +162,13 @@ export function joinMeta(parts: readonly string[]): string {
   return parts.join(META_SEPARATOR)
 }
 
-export function releaseSummary(...extra: string[]): string {
-  return joinMeta([
-    `Version ${RELEASE.version}`,
-    `macOS ${RELEASE.minMacOS} or later`,
-    `${RELEASE.chip} only`,
-    ...extra,
-  ])
+/** A download's line under its button: "macOS 13 Ventura or later · 60 MB", without the size while it is null */
+export function requirementLine(requirement: string, sizeMb: number | null): string {
+  return joinMeta(sizeMb === null ? [requirement] : [requirement, `${sizeMb} MB`])
 }
+
+export const MAC_REQUIREMENT = requirementLine(`macOS ${RELEASE.minMacOS} or later`, MAC_DOWNLOAD_MB)
+export const WINDOWS_REQUIREMENT = requirementLine(RELEASE.windows, WINDOWS_DOWNLOAD_MB)
 
 export function freeTrialNote(): string {
   return `Free for your first ${PRICING.freeLectures} lectures.`

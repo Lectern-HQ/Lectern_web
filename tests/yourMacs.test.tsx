@@ -99,13 +99,13 @@ describe('the Your Macs page', () => {
     expect(html(<YourMacsForm sending onSend={() => {}} />)).toContain('disabled=""')
   })
 
-  it('shows each Mac by its activation date with Free, the frees left and what freeing does', () => {
+  it('shows each computer by its activation date with Free, the frees left and what freeing does', () => {
     const page = result(listed(LIST))
 
     expect(page).toContain('Activated 6 November 2026')
     expect(page).toContain(`>${YOUR_MACS_COPY.free}<`)
     expect(page).toContain(YOUR_MACS_COPY.freesLeft(2))
-    expect(YOUR_MACS_COPY.freesLeft(1)).toContain('1 more Mac from')
+    expect(YOUR_MACS_COPY.freesLeft(1)).toContain('1 more computer from')
     expect(page).toContain(YOUR_MACS_COPY.stillWorks)
     expect(page).not.toContain('disabled=""')
   })

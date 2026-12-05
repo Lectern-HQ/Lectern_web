@@ -5,7 +5,7 @@ import { HomeFooter } from '../components/home/HomeFooter'
 import { YoursSection } from '../components/home/YoursSection'
 import { SiteHeader } from '../components/layout/SiteHeader'
 import { ScrollStory } from '../components/story/ScrollStory'
-import { HOME_NAV } from '../content/home'
+import { DOWNLOAD, HOME_NAV } from '../content/home'
 import { RELEASE } from '../content/site'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { SECTION_IDS, anchor } from '../routes'
@@ -19,8 +19,8 @@ export function HomePage() {
         <SiteHeader
           homeHref={anchor(SECTION_IDS.top)}
           links={HOME_NAV}
-          downloadHref={RELEASE.downloadUrl}
-          downloadLabel="Download for Mac"
+          downloadHref={RELEASE.downloadUrl && anchor(SECTION_IDS.download)}
+          downloadLabel={DOWNLOAD.header}
           compactOnNarrow
         />
       </div>
