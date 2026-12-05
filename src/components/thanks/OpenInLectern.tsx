@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import { RELEASE } from '../../content/site'
 import { THANKS_COPY } from '../../content/thanks'
 import { activationLink } from '../../lib/licence'
-import { ROUTES } from '../../routes'
+import { DOWNLOAD_PAGE } from '../../routes'
 import { ButtonLink } from '../ui/ButtonLink'
 import { InfoIcon, OpenIcon } from '../ui/icons'
 import { TextLink } from '../ui/TextLink'
@@ -20,7 +19,7 @@ export function NotOpened() {
         <InfoIcon size={20} className="mt-0.5 flex-none" />
         <p>
           {THANKS_COPY.notOpened}{' '}
-          <TextLink inline href={RELEASE.downloadUrl ?? ROUTES.home}>
+          <TextLink inline href={DOWNLOAD_PAGE}>
             {THANKS_COPY.download}
           </TextLink>
           {THANKS_COPY.notOpenedAfter}

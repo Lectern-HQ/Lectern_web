@@ -4,10 +4,10 @@ import { describe, expect, it } from 'vitest'
 import { NotOpened } from '../src/components/thanks/OpenInLectern'
 import { ThanksContent } from '../src/components/thanks/ThanksContent'
 import { LOST_KEY_COPY } from '../src/content/lostKey'
-import { CUSTOMER_PORTAL_URL, RELEASE, SITE } from '../src/content/site'
+import { CUSTOMER_PORTAL_URL, SITE } from '../src/content/site'
 import { THANKS_COPY } from '../src/content/thanks'
 import type { LicenceState } from '../src/lib/licence'
-import { ROUTES } from '../src/routes'
+import { DOWNLOAD_PAGE, ROUTES } from '../src/routes'
 
 /** The thank-you page's content for `licence`, as HTML */
 function render(licence: LicenceState): string {
@@ -78,7 +78,7 @@ describe('ThanksContent', () => {
 
     expect(html).toContain('role="status"')
     expect(html).toContain(THANKS_COPY.notOpened)
-    expect(html).toContain(`href="${RELEASE.downloadUrl ?? ROUTES.home}"`)
+    expect(html).toContain(`href="${DOWNLOAD_PAGE}"`)
     expect(html).toContain(`${THANKS_COPY.download}</a>${THANKS_COPY.notOpenedAfter}`)
     expect(html).not.toContain(THANKS_COPY.pasteInstead)
   })
