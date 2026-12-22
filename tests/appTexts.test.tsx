@@ -36,6 +36,8 @@ describe('the texts about the app', () => {
   it.each(Object.entries(PAGES))('say nothing the app no longer does: %s', (_page, text) => {
     expect(text).not.toContain('never type a password')
     expect(text).not.toContain('login you already have')
+    // It has no player
+    expect(text).not.toContain('Jump to that moment')
     // Settings is one page now, and it never showed the key itself
     expect(text).not.toContain('Settings, Licence')
   })

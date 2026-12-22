@@ -66,6 +66,11 @@ describe('privacy policy', () => {
     expect(section(PRIVACY_POLICY, 'Your logins')).toContain('off unless you turn it on')
   })
 
+  it('says when the app sends the key itself, now and in 0.4.1 and earlier', () => {
+    expect(sent).toContain('Only when you press Show your computers')
+    expect(sent).toContain('In Lectern 0.4.1 and earlier, opening the Licence tab')
+  })
+
   it('says in one sentence what 0.4.1 and earlier do instead', () => {
     const logins = section(PRIVACY_POLICY, 'Your logins')
 

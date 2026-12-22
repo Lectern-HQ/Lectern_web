@@ -48,7 +48,7 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: 'How does it get my lecture?',
     answer:
-      "You paste its link. The first time, you log in to the lecture's site in a window inside Lectern, on the site's own login page. Lectern keeps that login on your computer for the next lectures, until you sign out in Settings. If the window does not work for your site, Lectern can use your browser's login instead: that is a choice in Settings, off by default.",
+      "You paste its link. The first time, you log in to the lecture's site in a window inside Lectern, on the site's own login page. Lectern keeps that login on your computer for the next lectures, until you sign out in Settings or the site ends it. If the window does not work for your site, Lectern can use your browser's login instead: that is a choice in Settings, off by default.",
   },
   {
     question: 'Which languages can it transcribe?',

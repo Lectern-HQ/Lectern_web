@@ -69,7 +69,7 @@ export const STORY = {
   },
   search: {
     title: 'Type a word. Land on the minute.',
-    body: 'Search for a term and see every time it came up, each with its timestamp. Jump to that moment in the recording, or just read. Long breaks are skipped and marked, so the page reads like notes.',
+    body: 'Search for a term and see every time it came up, each with its timestamp. Find that moment in the recording, or just read. Long breaks are skipped and marked, so the page reads like notes.',
   },
 } as const
 

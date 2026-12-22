@@ -127,10 +127,11 @@ export const PRIVACY_POLICY: LegalDocument = {
               the end of the period you paid for. From the end of that period, while Lectern is open, it sends your
               licence number alone, at most once an hour, to renew the key, until it gets a renewed key or you remove
               the key. That request carries nothing else about you or your computer, except the app's name; like any
-              request, it shows your IP address and the time. Only when you open the list of your computers in Settings does Lectern send the key
+              request, it shows your IP address and the time. Only when you press Show your computers in Settings does Lectern send the key
               itself, which contains your email address, to list the computers it is active on and free the one you
-              choose, as the Your computers page on this website does; the service checks the key and keeps nothing of it. Lectern sends
-              the key nowhere else.
+              choose, as the Your computers page on this website does; the service checks the key and keeps nothing of it. In
+              Lectern 0.4.1 and earlier, opening the Licence tab in Settings already does this. Lectern sends the key
+              nowhere else.
             </li>
             <li>
               <strong>{PROVIDERS.payment}.</strong> If you choose a plan, or choose to manage or cancel one, Lectern
