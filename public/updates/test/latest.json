@@ -1,0 +1,11 @@
+{
+  "version": "0.4.3-test.1",
+  "notes": "A test build, to check that Lectern updates itself on Windows.",
+  "pub_date": "2026-12-22T12:10:09Z",
+  "platforms": {
+    "windows-x86_64": {
+      "url": "https://github.com/Lectern-HQ/Lectern_web/releases/download/update-test/Lectern_windows_setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSOXFGNE5lMjFwUElpLysxekFzdE9YV3l2YzFiTWNnVkczeC9BQnZlNkduVlZBYUx6TDJseWhGUTFLZHlkd3FXMGxnVVpuUDAxLzlYNG5LREt0THBuNGRiZXNDWFNhMWdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTQxMzQ3CWZpbGU6TGVjdGVybl93aW5kb3dzX3NldHVwLmV4ZQl2ZXJzaW9uOjAuNC4zLXRlc3QuMQo5YktPTzJxaFNFSVlveEVKbi91cmwrRXhKWnl5dWJRcUlXazI1L0pxSzZ4WXNtUEE1WUVLVU5FT25MdkliNExHRUhaYlhUaXA1QjRQNXM1eVROMUZDUT09Cg=="
+    }
+  }
+}
