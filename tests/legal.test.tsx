@@ -51,6 +51,28 @@ describe('privacy policy', () => {
     expect(section(PRIVACY_POLICY, 'Why we may use this data')).toContain('limit on requests to the licence service')
   })
 
+  it('says a login made inside Lectern stays on the computer until the student signs out, in every section it matters', () => {
+    const logins = section(PRIVACY_POLICY, 'Your logins')
+
+    expect(section(PRIVACY_POLICY, 'What stays on your computer')).toContain('the logins you make inside Lectern')
+    expect(logins).toContain('in a window inside Lectern')
+    expect(logins).toContain('until you sign out')
+    expect(logins).toContain('Lectern does not keep your passwords')
+    expect(section(PRIVACY_POLICY, 'How long we keep it')).toContain('until you sign out')
+    expect(section(PRIVACY_POLICY, 'Your rights')).toContain('sign out')
+  })
+
+  it("says a browser's login is read only if the student turns that on", () => {
+    expect(section(PRIVACY_POLICY, 'Your logins')).toContain('off unless you turn it on')
+  })
+
+  it('says in one sentence what 0.4.1 and earlier do instead', () => {
+    const logins = section(PRIVACY_POLICY, 'Your logins')
+
+    expect(logins).toContain('Lectern 0.4.1 and earlier has no login window')
+    expect(logins.match(/cookies\.txt/g)).toHaveLength(1)
+  })
+
   it('says how long emails to us are kept', () => {
     expect(section(PRIVACY_POLICY, 'How long we keep it')).toContain(`Emails you send us: ${EMAIL_RETENTION}`)
   })

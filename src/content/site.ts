@@ -64,6 +64,8 @@ export const RELEASE = {
 export const SPEECH_MODEL = {
   name: 'Whisper large-v3-turbo',
   size: '1.6 GB',
+  /** What the app asks for before the download: the model and a margin of 256 MB */
+  freeSpace: '1.9 GB',
 } as const
 
 /** The languages the app transcribes, from the app's own list */
@@ -153,7 +155,7 @@ export const MEDIATOR = {
   email: 'litiges@cm2c.net',
 } as const
 
-export const LEGAL_UPDATED = '5 December 2026'
+export const LEGAL_UPDATED = '22 December 2026'
 
 const META_SEPARATOR = ' · '
 

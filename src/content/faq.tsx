@@ -43,12 +43,12 @@ export const FAQ: readonly FaqEntry[] = [
   {
     question: 'Is it allowed?',
     answer:
-      'Lectern only works with recordings your university lets you download. Before each download it asks whether your teacher allows it, and it stops if you say no.',
+      'Lectern only works with recordings your university lets you download. Before each download you confirm that your teacher allows it. Nothing starts without that.',
   },
   {
     question: 'How does it get my lecture?',
     answer:
-      "Lectern uses the login you already have in your browser, such as Chrome, Edge, Brave, Dia or Safari, so you never type a password into Lectern. It reads the login for the lecture's site only, uses it for the download, and deletes its private copy right after. You can also drop in a cookies.txt file. Safari needs one extra permission, so another browser is simpler.",
+      "You paste its link. The first time, you log in to the lecture's site in a window inside Lectern, on the site's own login page. Lectern keeps that login on your computer for the next lectures, until you sign out in Settings. If the window does not work for your site, Lectern can use your browser's login instead: that is a choice in Settings, off by default.",
   },
   {
     question: 'Which languages can it transcribe?',
@@ -63,14 +63,14 @@ export const FAQ: readonly FaqEntry[] = [
   ...(RELEASE.downloadSha256 === null ? [] : [checkDownloadEntry(RELEASE.downloadSha256)]),
   {
     question: 'How big is the speech model?',
-    answer: `About ${SPEECH_MODEL.size}. Lectern downloads it one time, the first time you use the app, and keeps it on your computer. You need ${SPEECH_MODEL.size} of free space.`,
+    answer: `About ${SPEECH_MODEL.size}. Lectern downloads it one time, the first time you use the app, and keeps it on your computer. You need ${SPEECH_MODEL.freeSpace} of free space to install it.`,
   },
   {
     question: 'I lost my licence key. Can I get it back?',
     answer: (
       <>
-        Yes. If you added it to Lectern, it is under Settings, Licence. Otherwise, have the email you used at checkout
-        and the receipt number from Stripe's receipt email ready: <LostKeyLink inline />.
+        Yes. Have the email you used at checkout and the receipt number from Stripe's receipt email ready:{' '}
+        <LostKeyLink inline />.
       </>
     ),
   },
@@ -78,9 +78,8 @@ export const FAQ: readonly FaqEntry[] = [
     question: 'How do I move my key to another computer?',
     answer: (
       <>
-        Your key works on up to {PRICING.macsPerLicence} computers, Mac or Windows. Remove it in Lectern, Settings,
-        Licence on a computer you no longer use, and enter it on the new one. If you no longer have that computer, paste
-        your key on{' '}
+        Your key works on up to {PRICING.macsPerLicence} computers, Mac or Windows. Remove it in Lectern's Settings on a
+        computer you no longer use, and enter it on the new one. If you no longer have that computer, paste your key on{' '}
         <YourMacsLink inline /> to free it, up to {PRICING.remoteFreesPerYear} times a year.
       </>
     ),
@@ -89,10 +88,10 @@ export const FAQ: readonly FaqEntry[] = [
     question: 'Does anything leave my computer?',
     answer: (
       <>
-        Your lectures, transcripts and logins stay on your computer. Lectern goes online only to download the
-        recording from the lecture's own site, to download the speech model once, to check for updates without
-        sending anything that identifies you, and for your licence: once when you enter your key, when you remove it,
-        and to renew your plan. The details are in the{' '}
+        Your lectures and transcripts stay on your computer, and your login goes only to the lecture's own site.
+        Lectern goes online only for you to log in there and to download the recording, to download the speech model
+        once, to check for updates without sending anything that identifies you, and for your licence: when you enter
+        or remove your key, when you look at the list of your computers, and to renew your plan. The details are in the{' '}
         <TextLink inline href={ROUTES.privacy}>
           privacy policy
         </TextLink>

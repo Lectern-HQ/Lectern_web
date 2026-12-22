@@ -57,15 +57,15 @@ export const STORY = {
   },
   link: {
     title: 'Get the recording.',
-    body: "Download your lecture from your university's site, the way you already do. Paste its link into Lectern.",
+    body: "Paste your lecture's link into Lectern. The first time, you log in to its site in a window inside Lectern. Then Lectern downloads the recording for you.",
   },
   model: {
     title: 'Add the speech model.',
     body: 'Lectern downloads it the first time you use the app. You only do this once.',
   },
   progress: {
-    title: 'Press start.',
-    body: 'Choose the language and let it run. You see each step as it happens.',
+    title: 'Press Transcribe.',
+    body: 'Choose the language and let it run. You see how far it is and about how long is left, and you can keep using your computer.',
   },
   search: {
     title: 'Type a word. Land on the minute.',
@@ -84,13 +84,13 @@ export const NOTES_PAGE = {
 } as const
 
 /** The term searched in the transcript mockup */
-export const SAMPLE_SEARCH = { term: 'exchange rate', position: '3 of 12' } as const
+export const SAMPLE_SEARCH = { term: 'exchange rate', position: '1 of 3' } as const
 
 export const YOURS = {
   title: 'Yours to keep.',
   actions: [
     { title: 'Copy it.', body: 'Paste a passage straight into your notes.' },
-    { title: 'Export it.', body: 'As plain text or as subtitles.' },
+    { title: 'Save a copy.', body: 'As plain text or as subtitles.' },
     { title: 'Keep it.', body: 'Saved on your computer, with the date and the language.' },
   ],
 } as const
@@ -112,7 +112,7 @@ export const SAMPLE_LECTURE = {
     {
       kind: 'speech',
       time: '0:38:41',
-      text: 'The Mandel-Fleming model extends the IS-LM framework to an open economy. The key addition is the exchange rate.',
+      text: 'The Mundell-Fleming model extends the IS-LM framework to an open economy. The key addition is the exchange rate.',
     },
     {
       kind: 'speech',
