@@ -3,29 +3,18 @@ import { SAMPLE_LECTURE, pauseLabel } from '../../content/home'
 import { cn } from '../../lib/cn'
 
 interface TranscriptLinesProps {
-  /** Show only the first entries */
-  limit?: number
-  /** A searched term, marked wherever it appears */
-  highlight?: string
+  /** The searched term, marked wherever it appears; the first one is the current match */
+  highlight: string
   /** Extra classes for each mark, such as the scroll story's animation */
   markClassName?: string
 }
 
-function withMarks(text: string, term: string | undefined, markClassName: string | undefined): ReactNode {
-  if (!term) {
-    return text
-  }
+function withMarks(text: string, term: string, markClassName: string): ReactNode {
   return text.split(term).flatMap((part, index) =>
     index === 0
       ? [part]
       : [
-          <mark
-            key={index}
-            className={cn(
-              'rounded-xs bg-selection px-0.5 text-inherit shadow-[0_0_0_1px_var(--color-focus)]',
-              markClassName,
-            )}
-          >
+          <mark key={index} className={cn('rounded-[3px] bg-app-mark py-0.5 whitespace-nowrap text-inherit', markClassName)}>
             {term}
           </mark>,
           part,
@@ -33,27 +22,30 @@ function withMarks(text: string, term: string | undefined, markClassName: string
   )
 }
 
-/** The sample transcript as the app shows it: a timestamp beside each passage, and the skipped break. */
-export function TranscriptLines({ limit, highlight, markClassName }: TranscriptLinesProps) {
+/** The sample transcript as the app shows it: a timestamp beside each passage, and the skipped break. A phone has
+ *  room for the first two passages. */
+export function TranscriptLines({ highlight, markClassName }: TranscriptLinesProps) {
   return (
-    <>
-      {SAMPLE_LECTURE.entries.slice(0, limit).map((entry) =>
+    <div className="mt-7 flex flex-col gap-5 max-compact:mt-3 max-compact:gap-3 max-compact:[&>:nth-child(n+3)]:hidden">
+      {SAMPLE_LECTURE.entries.map((entry, index) =>
         entry.kind === 'pause' ? (
-          <span
+          <div
             key={`pause-${entry.minutes}`}
-            className="mt-2.5 ml-[58px] self-start rounded bg-chip px-2.5 py-[5px] text-xs text-muted"
+            className="my-1.5 flex items-center gap-3.5 text-sm text-app-muted before:h-px before:flex-1 before:bg-app-line after:h-px after:flex-1 after:bg-app-line"
           >
             {pauseLabel(entry.minutes)}
-          </span>
+          </div>
         ) : (
-          <span key={entry.time} className="flex gap-4 pt-3">
-            <span className="flex-none pt-[5px] text-[12.5px] text-subtle tabular-nums">{entry.time}</span>
-            <span className="font-serif text-[17px] leading-[1.6]">
-              {withMarks(entry.text, highlight, markClassName)}
+          <div key={entry.time} className="flex gap-5 max-compact:gap-3">
+            <span className="w-14 flex-none pt-1 text-sm text-app-muted tabular-nums max-compact:pt-0.5">
+              {entry.time}
             </span>
-          </span>
+            <span className="text-lg leading-[1.65] max-compact:text-base max-compact:leading-normal">
+              {withMarks(entry.text, highlight, cn(index === 0 && 'outline-2 outline-app-ink', markClassName))}
+            </span>
+          </div>
         ),
       )}
-    </>
+    </div>
   )
 }

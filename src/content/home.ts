@@ -99,15 +99,22 @@ export type TranscriptEntry =
   | { kind: 'speech'; time: string; text: string }
   | { kind: 'pause'; minutes: number }
 
-const SAMPLE_PAUSE_MINUTES = 17
+/** The link pasted in the app mockups, as the app shows it: without https:// */
+export const SAMPLE_LINK = 'mediaserver.unige.ch/play/311754'
 
-/** The sample lecture shown in the hero and in the app mockups. */
+/** The lectures listed on the app's home page in the mockups */
+export const SAMPLE_LECTURES = [
+  { title: 'Macroeconomics II, Lecture 6', duration: '1h 32min', date: '6 Oct' },
+  { title: 'Contract law, Lecture 4', duration: '1h 45min', date: '2 Oct' },
+  { title: 'Statistics for social sciences, Lecture 3', duration: '52 min', date: '30 Sep' },
+] as const
+
+/** The sample lecture shown in the app mockups. */
 export const SAMPLE_LECTURE = {
   title: 'Macroeconomics II, Lecture 7',
   language: 'English',
   date: '13 Oct 2026',
   duration: '1h 45min',
-  pauseMinutes: SAMPLE_PAUSE_MINUTES,
   entries: [
     {
       kind: 'speech',
@@ -119,7 +126,7 @@ export const SAMPLE_LECTURE = {
       time: '0:39:36',
       text: 'Let us start with a fixed exchange rate. If the government spends more, income rises.',
     },
-    { kind: 'pause', minutes: SAMPLE_PAUSE_MINUTES },
+    { kind: 'pause', minutes: 17 },
     { kind: 'speech', time: '0:58:07', text: 'Welcome back. Now the second case, a floating exchange rate.' },
     { kind: 'speech', time: '0:59:15', text: 'Higher spending pushes up the interest rate. Capital flows in.' },
   ] satisfies readonly TranscriptEntry[],

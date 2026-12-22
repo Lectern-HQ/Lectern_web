@@ -160,7 +160,7 @@ export const LEGAL_UPDATED = '22 December 2026'
 const META_SEPARATOR = ' · '
 
 /** Joins short facts into one line: "English · 13 Oct 2026 · 1h 45min" */
-export function joinMeta(parts: readonly string[]): string {
+function joinMeta(parts: readonly string[]): string {
   return parts.join(META_SEPARATOR)
 }
 

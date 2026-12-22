@@ -67,7 +67,7 @@ export const LEGAL_NOTICE: LegalDocument = {
             <li>Interface: React, under the MIT licence.</li>
           </ul>
           <p>
-            Fonts: Bricolage Grotesque and Newsreader, under the SIL Open Font Licence 1.1 (
+            Fonts: Bricolage Grotesque, Newsreader and Figtree, under the SIL Open Font Licence 1.1 (
             <TextLink inline href="/licenses/OFL-bricolage-grotesque.txt">
               Bricolage Grotesque licence
             </TextLink>
@@ -75,7 +75,12 @@ export const LEGAL_NOTICE: LegalDocument = {
             <TextLink inline href="/licenses/OFL-newsreader.txt">
               Newsreader licence
             </TextLink>
-            ). The app includes them, and this website serves them from {SITE.domain}.
+            ,{' '}
+            <TextLink inline href="/licenses/OFL-figtree.txt">
+              Figtree licence
+            </TextLink>
+            ). This website serves them from {SITE.domain}. The app includes Figtree; its older versions
+            include the other two instead.
           </p>
         </>
       ),
