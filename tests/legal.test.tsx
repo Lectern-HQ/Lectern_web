@@ -92,7 +92,9 @@ describe('privacy policy', () => {
   it('says what happens to emails people send us, why we may keep them and who handles them', () => {
     const emails = section(PRIVACY_POLICY, 'When you write to us')
 
-    expect(emails).toContain('to answer you, to fix what you report and to improve Lectern, and for nothing else')
+    expect(emails).toContain('to answer you, to fix what you report, to improve Lectern and, if needed')
+    expect(emails).toContain('meet our legal obligations or settle a dispute. We never use it for advertising.')
+    expect(section(PRIVACY_POLICY, 'Why we may use this data')).toContain('(article 6(1)(c) GDPR)')
     expect(emails).toContain('Cloudflare receives emails to our addresses')
     expect(emails).toContain('Gmail, run by Google')
     expect(section(PRIVACY_POLICY, 'Why we may use this data')).toContain('Emails about a purchase or a licence')
