@@ -30,8 +30,8 @@ export function PlanCard({ plan }: PlanCardProps) {
       {plan.checkoutUrl ? (
         <ButtonLink
           href={plan.checkoutUrl}
-          // On the dark card the button stays light in both themes
-          className={cn(BUTTON_SHAPE, plan.featured && 'bg-on-accent text-accent')}
+          variant={plan.featured ? 'onAccent' : 'solid'}
+          className={BUTTON_SHAPE}
         >
           {plan.buyLabel}
         </ButtonLink>

@@ -72,6 +72,14 @@ describe('PlanCard', () => {
     expect(html).not.toContain(PRICING_COPY.comingSoon)
   })
 
+  it.each(plansFor(true, TEST_LINKS))('gives the $name button one background and one text colour', (plan) => {
+    const [, classes = ''] = /<a [^>]*class="([^"]*)"/.exec(renderToStaticMarkup(<PlanCard plan={plan} />)) ?? []
+    // Of two classes for one colour, the order in the stylesheet picks the winner; text-base is a size
+    const colours = classes.split(' ').filter((name) => /^(bg|text)-/.test(name) && name !== 'text-base')
+
+    expect(colours).toEqual(plan.featured ? ['bg-on-accent', 'text-accent'] : ['bg-btn', 'text-on-btn'])
+  })
+
   it.each(plansFor(false, TEST_LINKS))('shows $name as coming soon, with nothing to click', (plan) => {
     const html = renderToStaticMarkup(<PlanCard plan={plan} />)
 
