@@ -1,7 +1,7 @@
 import { THANKS_COPY } from '../../content/thanks'
 import type { LicenceState } from '../../lib/licence'
 import { LostKeyLink } from '../lostKey/LostKeyLink'
-import { ManageLink, Panel, ReadyKey, Spinner, SupportLink, WarningIcon } from './parts'
+import { Loading, ManageLink, Panel, ReadyKey, Spinner, SupportLink, WarningIcon } from './parts'
 
 /** What the page shows for each step of fetching the key */
 function LicenceStatus({ licence }: { licence: LicenceState }) {
@@ -9,12 +9,7 @@ function LicenceStatus({ licence }: { licence: LicenceState }) {
     case 'ready':
       return <ReadyKey licence={licence} />
     case 'loading':
-      return (
-        <div role="status" className="flex items-center gap-4">
-          <Spinner />
-          <p>{THANKS_COPY.loading}</p>
-        </div>
-      )
+      return <Loading text={THANKS_COPY.loading} />
     case 'processing':
       return (
         <div role="status">
@@ -25,12 +20,13 @@ function LicenceStatus({ licence }: { licence: LicenceState }) {
         </div>
       )
     case 'expired':
+    case 'inactive':
       return (
         <>
           <div role="alert">
             <Panel>
               <WarningIcon />
-              <p>{THANKS_COPY.expired}</p>
+              <p>{THANKS_COPY[licence.status]}</p>
             </Panel>
           </div>
           <ManageLink />

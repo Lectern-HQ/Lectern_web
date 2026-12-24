@@ -1,6 +1,6 @@
 import { LOST_KEY_COPY } from '../../content/lostKey'
 import type { LostKeyState } from '../../lib/licence'
-import { Problem, ReadyKey, Spinner } from '../thanks/parts'
+import { Loading, ManageLink, Problem, ReadyKey } from '../thanks/parts'
 
 /** What the page shows for each step of the search */
 function Status({ state }: { state: LostKeyState }) {
@@ -8,22 +8,25 @@ function Status({ state }: { state: LostKeyState }) {
     case 'idle':
       return null
     case 'sending':
-      return (
-        <div role="status" className="flex items-center gap-4">
-          <Spinner />
-          <p>{LOST_KEY_COPY.sending}</p>
-        </div>
-      )
+      return <Loading text={LOST_KEY_COPY.sending} />
     case 'ready':
       return <ReadyKey licence={state} />
+    case 'inactive':
+      return (
+        <>
+          <Problem text={LOST_KEY_COPY.inactive} />
+          <ManageLink />
+        </>
+      )
     case 'notFound':
-      return <Problem text={LOST_KEY_COPY.notFound} />
+    case 'processing':
+    case 'tooManyTries':
     case 'failed':
-      return <Problem text={LOST_KEY_COPY.failed} />
+      return <Problem text={LOST_KEY_COPY[state.status]} />
   }
 }
 
-/** Under the form: the key with Copy once found, or one message that never says which detail was wrong */
+/** Under the form: the key with Copy once found, or one message; when nothing matches it never says which detail was wrong */
 export function LostKeyResult({ state }: { state: LostKeyState }) {
   return (
     <div aria-live="polite" className="mt-10 flex max-w-[66ch] flex-col gap-5">

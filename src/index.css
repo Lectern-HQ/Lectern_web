@@ -29,7 +29,7 @@
   /* Buttons and the logo: dark on light, light on dark */
   --color-btn: #1d2326;
   --color-on-btn: #f4f4f1;
-  --color-focus: #8fa3ab;
+  --color-focus: #6b7f88;
   --color-control: #8e928c;
   /* The notes page, the fields, and the frame of the drawn app windows */
   --color-card: #ffffff;
@@ -58,7 +58,6 @@
   --ease-spring: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   --animate-rise: rise 0.8s var(--ease-spring) both;
-  --animate-drift: drift 22s ease-in-out infinite alternate;
 
   @keyframes rise {
     from {
@@ -68,15 +67,6 @@
     to {
       opacity: 1;
       transform: none;
-    }
-  }
-
-  @keyframes drift {
-    from {
-      transform: translateY(0);
-    }
-    to {
-      transform: translateY(-42%);
     }
   }
 }
@@ -98,7 +88,8 @@
   a:focus-visible,
   button:focus-visible,
   input:focus-visible,
-  summary:focus-visible {
+  summary:focus-visible,
+  [tabindex]:focus-visible {
     outline: 3px solid var(--color-focus);
     outline-offset: 3px;
   }
@@ -131,6 +122,7 @@
     --color-accent: #232b30;
     --color-btn: #ecede9;
     --color-on-btn: #121618;
+    --color-focus: #8fa3ab;
     --color-card: #232b30;
     --color-selection: #2e383d;
     --color-rule: #39424a;
@@ -157,6 +149,7 @@
       --color-accent: #232b30;
       --color-btn: #ecede9;
       --color-on-btn: #121618;
+      --color-focus: #8fa3ab;
       --color-card: #232b30;
       --color-selection: #2e383d;
       --color-rule: #39424a;
@@ -191,13 +184,6 @@
 
 @utility type-headline {
   font-size: clamp(36px, 5.6vw, 88px);
-  line-height: 1;
-  font-weight: 700;
-  letter-spacing: -0.04em;
-}
-
-@utility type-subhead {
-  font-size: clamp(32px, 4.4vw, 68px);
   line-height: 1;
   font-weight: 700;
   letter-spacing: -0.04em;

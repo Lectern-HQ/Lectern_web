@@ -6,6 +6,7 @@ export const THANKS_COPY = {
   missing: 'This page shows your licence key after you buy a plan. If you have just paid, use the link from the payment page.',
   expired:
     'This link has expired, so the page can no longer show the key. You can get it back with the email you used at checkout and your receipt number.',
+  inactive: 'This plan is not active or not paid, so there is no key to show. Check it with the link below.',
   failed: 'We could not fetch your key just now. Your payment is safe; reload the page in a minute, or write to us.',
   /** How to put the key into the app, in the app's own labels; Settings had tabs up to 0.4.1 */
   steps: [
