@@ -95,6 +95,7 @@ describe('privacy policy', () => {
     expect(emails).toContain('to answer you, to fix what you report, to improve Lectern and, if needed')
     expect(emails).toContain('meet our legal obligations or settle a dispute. We never use it for advertising.')
     expect(section(PRIVACY_POLICY, 'Why we may use this data')).toContain('(article 6(1)(c) GDPR)')
+    expect(section(PRIVACY_POLICY, 'Why we may use this data')).toContain('defending our rights (article 6(1)(f) GDPR)')
     expect(emails).toContain('Cloudflare receives emails to our addresses')
     expect(emails).toContain('Gmail, run by Google')
     expect(section(PRIVACY_POLICY, 'Why we may use this data')).toContain('Emails about a purchase or a licence')
@@ -102,7 +103,9 @@ describe('privacy policy', () => {
   })
 
   it('says how long emails to us are kept', () => {
-    expect(section(PRIVACY_POLICY, 'How long we keep it')).toContain(`Emails you send us: ${EMAIL_RETENTION}`)
+    expect(section(PRIVACY_POLICY, 'How long we keep it')).toContain(
+      `Emails you send us: ${EMAIL_RETENTION}, or longer if a dispute or the law requires it, until that ends.`,
+    )
   })
 })
 

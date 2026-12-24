@@ -220,8 +220,9 @@ export const PRIVACY_POLICY: LegalDocument = {
           6(1)(f) GDPR). Payments and licences: to carry out our contract with you (article 6(1)(b) GDPR). Emails
           about a purchase or a licence: to carry out our contract with you (article 6(1)(b) GDPR). Other emails, such
           as feedback: our legitimate interest in answering you and improving Lectern (article 6(1)(f) GDPR). Requests
-          about your data: our legal obligation to answer them (article 6(1)(c) GDPR). We also follow the Swiss Federal
-          Act on Data Protection.
+          about your data: our legal obligation to answer them (article 6(1)(c) GDPR). Settling a dispute: our
+          legitimate interest in defending our rights (article 6(1)(f) GDPR). We also follow the Swiss Federal Act on
+          Data Protection.
         </p>
       ),
     },
@@ -257,7 +258,7 @@ export const PRIVACY_POLICY: LegalDocument = {
           the computer's random identifier and the date, until you remove the key on that computer while it is online, you free it on the Your
           computers page or in the app's Settings, we free it at your request, or the key is revoked. Computers freed on the Your computers page or in the app's Settings: the licence
           number and the date, for one year. Revoked keys: the licence number, the date and the reason, for as long as the
-          key must stay refused. Emails you send us: {EMAIL_RETENTION}. Everything the app stores on your computer stays there until you delete it; a login
+          key must stay refused. Emails you send us: {EMAIL_RETENTION}, or longer if a dispute or the law requires it, until that ends. Everything the app stores on your computer stays there until you delete it; a login
           made inside Lectern stays until you sign out, or until it ends on its own.
         </p>
       ),
