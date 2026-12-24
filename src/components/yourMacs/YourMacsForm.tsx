@@ -6,9 +6,9 @@ import { Field } from '../ui/Field'
 /** The name the form sends the key under */
 const KEY_FIELD = 'key'
 
-/** Whether a lookup is running, and what to call with the key */
+/** Whether the service is being asked, and what to call with the key */
 interface YourMacsFormProps {
-  /** While true the button waits, so one lookup runs at a time */
+  /** While true the button waits, so one lookup or free runs at a time */
   sending: boolean
   /** Called with the key as pasted; the licence service checks it */
   onSend: (key: string) => void
@@ -29,7 +29,7 @@ export function YourMacsForm({ sending, onSend }: YourMacsFormProps) {
         hint={YOUR_MACS_COPY.keyHint}
         autoComplete="off"
         spellCheck={false}
-        className="min-h-11 rounded border border-line bg-card px-4 font-mono text-sm text-ink"
+        className="min-h-11 rounded border border-subtle bg-card px-4 font-mono text-sm text-ink"
       />
       <Button type="submit" disabled={sending}>
         {YOUR_MACS_COPY.submit}

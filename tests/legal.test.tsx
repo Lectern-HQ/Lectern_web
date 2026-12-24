@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { PRIVACY_POLICY } from '../src/content/legal/privacy'
 import { TERMS_OF_USE } from '../src/content/legal/terms'
 import type { LegalDocument } from '../src/content/legal/types'
-import { CUSTOMER_PORTAL_URL, EMAIL_RETENTION, LICENCE, PRICING } from '../src/content/site'
+import { CUSTOMER_PORTAL_URL, EMAIL_RETENTION, LICENCE, PRICING, SITE } from '../src/content/site'
 
 /** The body of the section headed `heading`, as HTML */
 function section(document: LegalDocument, heading: string): string {
@@ -51,8 +51,61 @@ describe('privacy policy', () => {
     expect(section(PRIVACY_POLICY, 'Why we may use this data')).toContain('limit on requests to the licence service')
   })
 
+  it('says a login made inside Lectern stays on the computer until the student signs out, in every section it matters', () => {
+    const logins = section(PRIVACY_POLICY, 'Your logins')
+
+    expect(section(PRIVACY_POLICY, 'What stays on your computer')).toContain('the logins you make inside Lectern')
+    expect(logins).toContain('in a window inside Lectern')
+    expect(logins).toContain('until you sign out')
+    expect(logins).toContain('Lectern does not keep your passwords')
+    expect(section(PRIVACY_POLICY, 'How long we keep it')).toContain('until you sign out')
+    expect(section(PRIVACY_POLICY, 'Your rights')).toContain('sign out')
+  })
+
+  it("says a browser's login is read only if the student turns that on", () => {
+    expect(section(PRIVACY_POLICY, 'Your logins')).toContain('off unless you turn it on')
+  })
+
+  it('says when the app sends the key itself, now and in 0.4.1 and earlier', () => {
+    expect(sent).toContain('Only when you press Show your computers')
+    expect(sent).toContain('In Lectern 0.4.1 and earlier, opening the Licence tab')
+  })
+
+  it('says in one sentence what 0.4.1 and earlier do instead', () => {
+    const logins = section(PRIVACY_POLICY, 'Your logins')
+
+    expect(logins).toContain('Lectern 0.4.1 and earlier has no login window')
+    expect(logins.match(/cookies\.txt/g)).toHaveLength(1)
+  })
+
+  it('says where a transcript is kept when the folder for transcripts cannot be used', () => {
+    expect(section(PRIVACY_POLICY, 'What stays on your computer')).toContain('if that one cannot be used, in one of its own')
+  })
+
+  it('says what Write to us puts in the email, and that the student sends it', () => {
+    expect(sent).toContain('Write to us')
+    expect(sent).toContain(`email to ${SITE.supportEmail} in your own mail app`)
+    expect(sent).toContain('version and your system, macOS or Windows, in the subject')
+    expect(sent).toContain('Nothing is sent until you send it')
+  })
+
+  it('says what happens to emails people send us, why we may keep them and who handles them', () => {
+    const emails = section(PRIVACY_POLICY, 'When you write to us')
+
+    expect(emails).toContain('to answer you, to fix what you report, to improve Lectern and, if needed')
+    expect(emails).toContain('meet our legal obligations or settle a dispute. We never use it for advertising.')
+    expect(section(PRIVACY_POLICY, 'Why we may use this data')).toContain('(article 6(1)(c) GDPR)')
+    expect(section(PRIVACY_POLICY, 'Why we may use this data')).toContain('defending our rights (article 6(1)(f) GDPR)')
+    expect(emails).toContain('Cloudflare receives emails to our addresses')
+    expect(emails).toContain('Gmail, run by Google')
+    expect(section(PRIVACY_POLICY, 'Why we may use this data')).toContain('Emails about a purchase or a licence')
+    expect(section(PRIVACY_POLICY, 'Who receives it')).toContain('and Google. We do not sell data')
+  })
+
   it('says how long emails to us are kept', () => {
-    expect(section(PRIVACY_POLICY, 'How long we keep it')).toContain(`Emails you send us: ${EMAIL_RETENTION}`)
+    expect(section(PRIVACY_POLICY, 'How long we keep it')).toContain(
+      `Emails you send us: ${EMAIL_RETENTION}, or longer if a dispute or the law requires it, until that ends.`,
+    )
   })
 })
 

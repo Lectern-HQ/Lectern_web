@@ -1,10 +1,9 @@
-import { formatDate } from '../../content/site'
+import { useRef } from 'react'
+import { formatUnixDate } from '../../content/site'
 import { YOUR_MACS_COPY } from '../../content/yourMacs'
 import type { MacList, YourMacsState } from '../../lib/macs'
-import { Problem, Spinner, SupportLink } from '../thanks/parts'
+import { Loading, Problem, SupportLink } from '../thanks/parts'
 import { MacRow } from './MacRow'
-
-const MS_PER_SECOND = 1000
 
 /** The key's Macs, a Free button on each, and how many frees are left */
 interface MacsProps {
@@ -18,7 +17,7 @@ interface MacsProps {
 /** How many frees are left, or when the next one is possible */
 function FreesLeft({ list }: { list: MacList }) {
   if (list.nextFreeAt === null || list.freesLeft > 0) return <p>{YOUR_MACS_COPY.freesLeft(list.freesLeft)}</p>
-  const date = formatDate(new Date(list.nextFreeAt * MS_PER_SECOND), 'long')
+  const date = formatUnixDate(list.nextFreeAt)
   return (
     <p>
       {YOUR_MACS_COPY.noFreesLeft(date)} <SupportLink />.
@@ -50,12 +49,7 @@ function Status({ state, onFree }: { state: YourMacsState; onFree: (machineId: s
     case 'idle':
       return null
     case 'loading':
-      return (
-        <div role="status" className="flex items-center gap-4">
-          <Spinner />
-          <p>{YOUR_MACS_COPY.loading}</p>
-        </div>
-      )
+      return <Loading text={YOUR_MACS_COPY.loading} />
     case 'listed':
       return <Macs list={state.list} freeing={state.freeing} freeFailed={state.freeFailed} onFree={onFree} />
     case 'invalid':
@@ -69,9 +63,17 @@ function Status({ state, onFree }: { state: YourMacsState; onFree: (machineId: s
 
 /** Under the form: the key's Macs with Free, or one message */
 export function YourMacsResult({ state, onFree }: { state: YourMacsState; onFree: (machineId: string) => void }) {
+  const area = useRef<HTMLDivElement>(null)
+
+  function free(machineId: string) {
+    // The pressed button goes away, and later its row, so this area takes the keyboard focus: it stays through every answer
+    area.current?.focus()
+    onFree(machineId)
+  }
+
   return (
-    <div aria-live="polite" className="mt-10 flex max-w-[66ch] flex-col gap-5">
-      <Status state={state} onFree={onFree} />
+    <div ref={area} tabIndex={-1} aria-live="polite" className="mt-10 flex max-w-[66ch] flex-col gap-5">
+      <Status state={state} onFree={free} />
     </div>
   )
 }

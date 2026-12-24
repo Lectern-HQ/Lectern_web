@@ -64,6 +64,8 @@ export const RELEASE = {
 export const SPEECH_MODEL = {
   name: 'Whisper large-v3-turbo',
   size: '1.6 GB',
+  /** What the app asks for before the download: the model and a margin of 256 MB */
+  freeSpace: '1.9 GB',
 } as const
 
 /** The languages the app transcribes, from the app's own list */
@@ -121,6 +123,7 @@ export const PROVIDERS = {
   licences: 'Cloudflare',
   modelHost: 'Hugging Face',
   updateHost: SITE.domain,
+  email: 'Google',
 } as const
 
 /** The company Stripe contracts with sellers in Europe */
@@ -153,12 +156,12 @@ export const MEDIATOR = {
   email: 'litiges@cm2c.net',
 } as const
 
-export const LEGAL_UPDATED = '5 December 2026'
+export const LEGAL_UPDATED = '22 December 2026'
 
 const META_SEPARATOR = ' · '
 
 /** Joins short facts into one line: "English · 13 Oct 2026 · 1h 45min" */
-export function joinMeta(parts: readonly string[]): string {
+function joinMeta(parts: readonly string[]): string {
   return parts.join(META_SEPARATOR)
 }
 
@@ -201,9 +204,16 @@ export function priceParts(amount: number): { symbol: string; value: string } {
   }
 }
 
+const MS_PER_SECOND = 1000
+
 /** "2026-10-22", a full ISO timestamp or a Date → "22 Oct 2026", or "22 October 2026" with `month` long */
 export function formatDate(date: string | Date, month: 'short' | 'long' = 'short'): string {
   return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month, year: 'numeric', timeZone: 'UTC' }).format(new Date(date))
+}
+
+/** 1793966400, in Unix seconds as the licence service sends it → "6 November 2026" */
+export function formatUnixDate(seconds: number): string {
+  return formatDate(new Date(seconds * MS_PER_SECOND), 'long')
 }
 
 export function formatList(items: readonly string[]): string {

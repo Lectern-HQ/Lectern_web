@@ -21,7 +21,7 @@ export function Field({ name, label, hint, ...input }: FieldProps) {
         name={name}
         required
         aria-describedby={hintId}
-        className="min-h-11 rounded border border-line bg-card px-4 text-base text-ink"
+        className="min-h-11 rounded border border-subtle bg-card px-4 text-base text-ink"
         {...input}
       />
       {hint && (
