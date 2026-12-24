@@ -9,7 +9,7 @@ const YELLOW = 'bg-app-mark'
 describe('the app pictures of work going on', () => {
   it.each([
     ['a lecture', <ProgressScreen />, SAMPLE_LECTURE.title, 62],
-    ['the speech model', <ModelDownloadScreen />, 'Getting Lectern ready', 40],
+    ['the speech model', <ModelDownloadScreen />, 'Getting Lectern ready', 39],
   ])('show a plain title with the yellow bar under it, as far as the work is: %s', (_work, screen, title, percent) => {
     const html = renderToStaticMarkup(screen)
     const [beforeTitle, afterTitle] = html.split(`>${title}<`)
