@@ -89,6 +89,16 @@ describe('privacy policy', () => {
     expect(sent).toContain('Nothing is sent until you send it')
   })
 
+  it('says what happens to emails people send us, why we may keep them and who handles them', () => {
+    const emails = section(PRIVACY_POLICY, 'When you write to us')
+
+    expect(emails).toContain('only to answer you and to fix what you report')
+    expect(emails).toContain('Cloudflare receives emails to our addresses')
+    expect(emails).toContain('Gmail, run by Google')
+    expect(section(PRIVACY_POLICY, 'Why we may use this data')).toContain('Emails about a purchase or a licence')
+    expect(section(PRIVACY_POLICY, 'Who receives it')).toContain('and Google. We do not sell data')
+  })
+
   it('says how long emails to us are kept', () => {
     expect(section(PRIVACY_POLICY, 'How long we keep it')).toContain(`Emails you send us: ${EMAIL_RETENTION}`)
   })

@@ -195,11 +195,30 @@ export const PRIVACY_POLICY: LegalDocument = {
       ),
     },
     {
+      heading: 'When you write to us',
+      body: (
+        <>
+          <p>
+            If you email us, we receive your email address, your name if your email shows it, and what you write or
+            attach. An email started from Lectern's Settings also has Lectern's version and your system, macOS or
+            Windows, in its subject. We use all this only to answer you and to fix what you report. Please do not send
+            us your password, or a lecture you are not allowed to share.
+          </p>
+          <p>
+            {PROVIDERS.licences} receives emails to our addresses and passes them on to our mailbox, which is at Gmail,
+            run by {PROVIDERS.email}.
+          </p>
+        </>
+      ),
+    },
+    {
       heading: 'Why we may use this data',
       body: (
         <p>
           Server logs, the update check and the limit on requests to the licence service: our legitimate interest in running and securing the service (article
-          6(1)(f) GDPR). Payments and licences: to carry out our contract with you (article 6(1)(b) GDPR). We also
+          6(1)(f) GDPR). Payments and licences: to carry out our contract with you (article 6(1)(b) GDPR). Emails
+          about a purchase or a licence: to carry out our contract with you (article 6(1)(b) GDPR). Other emails, such
+          as feedback: our legitimate interest in answering you and improving Lectern (article 6(1)(f) GDPR). We also
           follow the Swiss Federal Act on Data Protection.
         </p>
       ),
@@ -218,7 +237,10 @@ export const PRIVACY_POLICY: LegalDocument = {
             Commission and Switzerland recognise as giving adequate protection. We send Hugging Face no data: the app
             downloads the model from it directly, and its own privacy policy covers that request. {PROVIDERS.payment}{' '}
             processes payments in the European Union. Cloudflare, Inc., which runs our licence service, is based in the
-            United States and is also certified under the EU-US and Swiss-US Data Privacy Frameworks.
+            United States and is also certified under the EU-US and Swiss-US Data Privacy Frameworks.{' '}
+            {PROVIDERS.licences} also passes on the emails you send us. Our mailbox is provided by Google Ireland
+            Limited, in Ireland. {PROVIDERS.email} may also process emails in the United States, and is certified under
+            the EU-US and Swiss-US Data Privacy Frameworks.
           </p>
         </>
       ),

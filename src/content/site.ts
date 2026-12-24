@@ -123,6 +123,7 @@ export const PROVIDERS = {
   licences: 'Cloudflare',
   modelHost: 'Hugging Face',
   updateHost: SITE.domain,
+  email: 'Google',
 } as const
 
 /** The company Stripe contracts with sellers in Europe */
