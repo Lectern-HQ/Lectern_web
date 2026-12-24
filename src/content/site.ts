@@ -204,9 +204,16 @@ export function priceParts(amount: number): { symbol: string; value: string } {
   }
 }
 
+const MS_PER_SECOND = 1000
+
 /** "2026-10-22", a full ISO timestamp or a Date → "22 Oct 2026", or "22 October 2026" with `month` long */
 export function formatDate(date: string | Date, month: 'short' | 'long' = 'short'): string {
   return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month, year: 'numeric', timeZone: 'UTC' }).format(new Date(date))
+}
+
+/** 1793966400, in Unix seconds as the licence service sends it → "6 November 2026" */
+export function formatUnixDate(seconds: number): string {
+  return formatDate(new Date(seconds * MS_PER_SECOND), 'long')
 }
 
 export function formatList(items: readonly string[]): string {

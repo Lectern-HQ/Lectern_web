@@ -12,6 +12,7 @@ import { LICENCE_SERVICE_URL, SITE } from '../src/content/site'
 import { YOUR_MACS_COPY } from '../src/content/yourMacs'
 import { afterAnswer, freeMac, listMacs, type MacList, type YourMacsState } from '../src/lib/macs'
 import { LostKeyPage } from '../src/pages/LostKeyPage'
+import * as yourMacsHook from '../src/hooks/useYourMacs'
 import { YourMacsPage } from '../src/pages/YourMacsPage'
 import { ROUTES } from '../src/routes'
 
@@ -152,6 +153,18 @@ describe('the Your Macs page', () => {
     expect(page).toContain('aria-live="polite"')
   })
 
+  it.each<[string, YourMacsState]>([
+    ['the computers are looked up', { status: 'loading' }],
+    ['a computer is being freed', listed(LIST, { freeing: MAC.machineId })],
+  ])('takes no new lookup while %s', (_case, state) => {
+    const hook = vi.spyOn(yourMacsHook, 'useYourMacs').mockReturnValue({ state, show: () => {}, free: () => {} })
+
+    const page = html(<YourMacsPage />)
+    hook.mockRestore()
+
+    expect(page).toMatch(/<button type="submit"[^>]* disabled=""/)
+  })
+
   it('is linked from both footers, the FAQ, the terms and the lost key page', () => {
     const faq = FAQ.map(({ answer }) => html(<>{answer}</>)).join('')
     const terms = TERMS_OF_USE.sections.map(({ body }) => html(<>{body}</>)).join('')
@@ -164,6 +177,11 @@ describe('the Your Macs page', () => {
 })
 
 describe('MacRow', () => {
+  it('can hold the keyboard focus while its buttons change, as can the result area', () => {
+    expect(html(<MacRow mac={MAC} canFree freeing={false} onFree={() => {}} />)).toMatch(/<li tabindex="-1"/)
+    expect(result(listed(LIST))).toMatch(/^<div tabindex="-1"/)
+  })
+
   it('names the Mac on its Free button for screen readers', () => {
     expect(html(<MacRow mac={MAC} canFree freeing={false} onFree={() => {}} />)).toContain('aria-label="Free: Activated 6 November 2026"')
   })
