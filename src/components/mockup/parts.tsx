@@ -36,26 +36,20 @@ interface ScreenTextProps {
   className?: string
 }
 
-const TITLE = 'text-[28px] leading-[1.3] font-bold tracking-[-0.015em] max-compact:text-xl'
-
-export function ScreenTitle({ children }: ScreenTextProps) {
-  return <div className={TITLE}>{children}</div>
-}
-
-interface FilledTitleProps {
-  percent: number
-  children: ReactNode
-}
-
-/** The title of a page at work: the app fills it with yellow, from the left, as far as the work is. */
-export function FilledTitle({ percent, children }: FilledTitleProps) {
+export function ScreenTitle({ children }: { children: ReactNode }) {
   return (
-    <div className={TITLE}>
-      <span className="relative -ml-2 inline-block overflow-hidden rounded-[5px] bg-app-sunken px-2 py-px">
-        {/* A layer of its own, so that the story can grow it without stretching the words */}
-        <span className="a-grow absolute inset-y-0 left-0 origin-left bg-app-mark" style={{ width: `${percent}%` }} />
-        <span className="relative">{children}</span>
-      </span>
+    <div className="text-[28px] leading-[1.3] font-bold tracking-[-0.015em] max-compact:text-xl">{children}</div>
+  )
+}
+
+/** The thin bar under the title of a page at work: the app fills it with yellow as far as the work is. */
+export function ProgressBar({ percent }: { percent: number }) {
+  return (
+    <div className="mt-3 h-1.5 rounded-[3px] bg-app-line">
+      <div
+        className="a-grow h-full origin-left rounded-[3px] border border-app-edge bg-app-mark"
+        style={{ width: `${percent}%` }}
+      />
     </div>
   )
 }
@@ -79,7 +73,7 @@ export function HomeHeader() {
 /** The lectures under the link on the home page, left out where the picture has little height */
 export function LectureList() {
   return (
-    <div className="mt-9 max-compact:hidden [@media(max-height:660px)]:hidden">
+    <div className="mt-9 max-compact:hidden [@media(max-height:690px)]:hidden">
       <div className="flex min-h-9 items-center justify-between font-bold">
         Your lectures
         <AppIcon name="search" className="mr-0.5 text-app-muted" />

@@ -39,7 +39,6 @@
   --color-frame: #b5b8b2;
   /* Inside the drawn app windows: the app's own colors */
   --color-app: #ffffff;
-  --color-app-sunken: #f3f4f4;
   --color-app-line: #e3e6e7;
   --color-app-edge: #868e92;
   --color-app-ink: #14191b;
@@ -138,7 +137,6 @@
     --color-ruled: #2e383d;
     --color-frame: #4a545a;
     --color-app: #15191a;
-    --color-app-sunken: #212729;
     --color-app-line: #2f3639;
     --color-app-edge: #7f898d;
     --color-app-ink: #eef1f2;
@@ -165,7 +163,6 @@
       --color-ruled: #2e383d;
       --color-frame: #4a545a;
       --color-app: #15191a;
-      --color-app-sunken: #212729;
       --color-app-line: #2f3639;
       --color-app-edge: #7f898d;
       --color-app-ink: #eef1f2;
