@@ -201,8 +201,9 @@ export const PRIVACY_POLICY: LegalDocument = {
           <p>
             If you email us, we receive your email address, your name if your email shows it, and what you write or
             attach. An email started from Lectern's Settings also has Lectern's version and your system, macOS or
-            Windows, in its subject. We use all this to answer you, to fix what you report and to improve Lectern, and
-            for nothing else. Please do not send us your password, or a lecture you are not allowed to share.
+            Windows, in its subject. We use all this to answer you, to fix what you report, to improve Lectern and, if
+            needed, to meet our legal obligations or settle a dispute. We never use it for advertising. Please do not
+            send us your password, or a lecture you are not allowed to share.
           </p>
           <p>
             {PROVIDERS.licences} receives emails to our addresses and passes them on to our mailbox, which is at Gmail,
@@ -218,8 +219,9 @@ export const PRIVACY_POLICY: LegalDocument = {
           Server logs, the update check and the limit on requests to the licence service: our legitimate interest in running and securing the service (article
           6(1)(f) GDPR). Payments and licences: to carry out our contract with you (article 6(1)(b) GDPR). Emails
           about a purchase or a licence: to carry out our contract with you (article 6(1)(b) GDPR). Other emails, such
-          as feedback: our legitimate interest in answering you and improving Lectern (article 6(1)(f) GDPR). We also
-          follow the Swiss Federal Act on Data Protection.
+          as feedback: our legitimate interest in answering you and improving Lectern (article 6(1)(f) GDPR). Requests
+          about your data: our legal obligation to answer them (article 6(1)(c) GDPR). We also follow the Swiss Federal
+          Act on Data Protection.
         </p>
       ),
     },
