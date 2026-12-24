@@ -201,8 +201,8 @@ export const PRIVACY_POLICY: LegalDocument = {
           <p>
             If you email us, we receive your email address, your name if your email shows it, and what you write or
             attach. An email started from Lectern's Settings also has Lectern's version and your system, macOS or
-            Windows, in its subject. We use all this only to answer you and to fix what you report. Please do not send
-            us your password, or a lecture you are not allowed to share.
+            Windows, in its subject. We use all this to answer you, to fix what you report and to improve Lectern, and
+            for nothing else. Please do not send us your password, or a lecture you are not allowed to share.
           </p>
           <p>
             {PROVIDERS.licences} receives emails to our addresses and passes them on to our mailbox, which is at Gmail,
