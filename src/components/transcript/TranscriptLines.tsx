@@ -41,7 +41,7 @@ export function TranscriptLines({ highlight, markClassName }: TranscriptLinesPro
               {entry.time}
             </span>
             <span className="text-lg leading-[1.65] max-compact:text-base max-compact:leading-normal">
-              {withMarks(entry.text, highlight, cn(index === 0 && 'outline-2 outline-app-ink', markClassName))}
+              {withMarks(entry.text, highlight, cn(index === 0 && 'outline-[2.4px] outline-app-ink', markClassName))}
             </span>
           </div>
         ),

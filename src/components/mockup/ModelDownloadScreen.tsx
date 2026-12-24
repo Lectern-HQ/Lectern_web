@@ -2,7 +2,7 @@ import { SPEECH_MODEL } from '../../content/site'
 import { AppScreen } from './AppScreen'
 import { MockButton, ProgressBar, ScreenHint, ScreenTitle } from './parts'
 
-const DOWNLOADED_PERCENT = 40
+const DOWNLOADED_PERCENT = 39
 
 export function ModelDownloadScreen() {
   return (

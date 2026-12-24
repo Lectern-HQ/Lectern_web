@@ -12,17 +12,17 @@ function SearchHeader() {
         <AppIcon name="back" />
         Lectures
       </MockButton>
-      <span className="flex h-10 items-center gap-2 rounded-[10px] border-2 border-app-ink px-3 whitespace-nowrap max-compact:flex-1">
-        <AppIcon name="search" />
+      <span className="ml-1 flex h-10 flex-[0_1_338px] items-center gap-2 rounded-[10px] border-[2.4px] border-app-ink pr-2 pl-3 whitespace-nowrap max-compact:ml-0 max-compact:flex-1">
+        <AppIcon name="search" className="flex-none" />
         <span className="a-type flex-1">{SAMPLE_SEARCH.term}</span>
-        <span className="a-fade ml-4 text-sm text-app-muted">{SAMPLE_SEARCH.position}</span>
-        <span className="ml-1 flex gap-4 text-app-muted max-xl:hidden">
-          <AppIcon name="up" />
-          <AppIcon name="down" />
-          <AppIcon name="close" />
+        <span className="a-fade text-sm text-app-muted">{SAMPLE_SEARCH.position}</span>
+        <span className="ml-1.5 flex gap-3.5 text-app-muted max-xl:hidden">
+          <AppIcon name="up" size={16} />
+          <AppIcon name="down" size={16} />
+          <AppIcon name="close" size={16} />
         </span>
       </span>
-      <MockButton variant="outline" className="max-lg:hidden">
+      <MockButton variant="outline" className="min-w-23 max-[1100px]:hidden">
         Copy all
       </MockButton>
       <MockButton variant="outline" className="max-compact:hidden">
@@ -39,6 +39,7 @@ export function TranscriptScreen() {
     <AppScreen
       label={`A transcript in Lectern, searched for ${SAMPLE_SEARCH.term}: match ${SAMPLE_SEARCH.position}, each marked in yellow, with the time beside every passage`}
       header={<SearchHeader />}
+      reading
     >
       <ScreenTitle>{title}</ScreenTitle>
       <ScreenHint className="mt-1.5 max-compact:hidden">

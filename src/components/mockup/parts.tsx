@@ -6,9 +6,9 @@ import { AppIcon } from './AppIcon'
 /** Drawn controls for the app mockups, in the app's sizes. They are pictures, not working buttons. */
 
 const BUTTON_VARIANTS = {
-  solid: 'h-12 rounded-[10px] bg-app-ink px-7 text-base font-semibold text-app',
+  solid: 'h-12 rounded-[10px] border border-app-ink bg-app-ink px-7 text-base font-semibold text-app',
   outline: 'h-10 rounded-[10px] border border-app-edge px-4 font-semibold',
-  quiet: 'h-10 px-3 font-medium',
+  quiet: 'h-10 border border-transparent px-3 font-medium',
 } as const
 
 interface MockButtonProps {
@@ -74,7 +74,7 @@ export function HomeHeader() {
 export function LectureList() {
   return (
     <div className="mt-9 max-compact:hidden [@media(max-height:690px)]:hidden">
-      <div className="flex min-h-9 items-center justify-between font-bold">
+      <div className="mb-1 flex min-h-9 items-center justify-between font-bold">
         Your lectures
         <AppIcon name="search" className="mr-0.5 text-app-muted" />
       </div>
