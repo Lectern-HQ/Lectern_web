@@ -7,7 +7,7 @@ const TRANSCRIBED_PERCENT = 62
 export function ProgressScreen() {
   return (
     <AppScreen
-      label={`Lectern's home page while it transcribes: the lecture's title, a yellow bar under it filled to ${TRANSCRIBED_PERCENT} percent, and about 2 min left`}
+      label={`Lectern's home page while it transcribes: the lecture's title, a bar under it filled to ${TRANSCRIBED_PERCENT} percent, and about 2 min left`}
       header={<HomeHeader />}
     >
       <ScreenHint className="text-sm">{SAMPLE_LINK}</ScreenHint>

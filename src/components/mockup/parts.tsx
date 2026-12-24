@@ -42,12 +42,12 @@ export function ScreenTitle({ children }: { children: ReactNode }) {
   )
 }
 
-/** The thin bar under the title of a page at work: the app fills it with yellow as far as the work is. */
+/** The thin bar under the title of a page at work: the app fills it as far as the work is. */
 export function ProgressBar({ percent }: { percent: number }) {
   return (
     <div className="mt-3 h-1.5 rounded-[3px] bg-app-line">
       <div
-        className="a-grow h-full origin-left rounded-[3px] border border-app-edge bg-app-mark"
+        className="a-grow h-full origin-left rounded-[3px] bg-app-ink forced-colors:bg-[CanvasText]"
         style={{ width: `${percent}%` }}
       />
     </div>
