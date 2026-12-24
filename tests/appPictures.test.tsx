@@ -4,25 +4,25 @@ import { ModelDownloadScreen } from '../src/components/mockup/ModelDownloadScree
 import { ProgressScreen } from '../src/components/mockup/ProgressScreen'
 import { SAMPLE_LECTURE } from '../src/content/home'
 
-const YELLOW = 'bg-app-mark'
+const BAR_FILL = 'bg-app-ink'
 
 describe('the app pictures of work going on', () => {
   it.each([
     ['a lecture', <ProgressScreen />, SAMPLE_LECTURE.title, 62],
     ['the speech model', <ModelDownloadScreen />, 'Getting Lectern ready', 39],
-  ])('show a plain title with the yellow bar under it, as far as the work is: %s', (_work, screen, title, percent) => {
+  ])('show a plain title with the bar under it, as far as the work is: %s', (_work, screen, title, percent) => {
     const html = renderToStaticMarkup(screen)
     const [beforeTitle, afterTitle] = html.split(`>${title}<`)
 
-    expect(beforeTitle).not.toContain(YELLOW)
-    expect(afterTitle).toContain(YELLOW)
+    expect(beforeTitle).not.toContain(BAR_FILL)
+    expect(afterTitle).toContain(BAR_FILL)
     expect(afterTitle).toContain(`style="width:${percent}%"`)
   })
 
   it('tell a screen reader about the bar, with the percent the picture shows', () => {
     const html = renderToStaticMarkup(<ProgressScreen />)
 
-    expect(html).toMatch(/aria-label="[^"]*yellow bar[^"]*62 percent/)
+    expect(html).toMatch(/aria-label="[^"]*a bar[^"]*62 percent/)
     expect(html).toContain('62%, about 2 min left')
   })
 })
