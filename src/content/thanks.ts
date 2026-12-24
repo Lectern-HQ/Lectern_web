@@ -7,7 +7,7 @@ export const THANKS_COPY = {
   expired:
     'This link has expired, so the page can no longer show the key. You can get it back with the email you used at checkout and your receipt number.',
   failed: 'We could not fetch your key just now. Your payment is safe; reload the page in a minute, or write to us.',
-  /** How to put the key into the app, in the app's own labels; Settings had tabs up to 0.4.2 */
+  /** How to put the key into the app, in the app's own labels; Settings had tabs up to 0.4.1 */
   steps: [
     'Press Copy key.',
     'Open Lectern, go to Settings and press Add licence key. In an older Lectern, open the Licence tab there.',

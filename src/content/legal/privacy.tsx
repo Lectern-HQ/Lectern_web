@@ -40,7 +40,10 @@ export const PRIVACY_POLICY: LegalDocument = {
           <p>Lectern works on your computer. These things are saved there and nowhere else:</p>
           <ul>
             <li>the lecture recordings you download, kept only while the setting to keep them is on;</li>
-            <li>your transcripts, and the folders they were saved in, to list them for you;</li>
+            <li>
+              your transcripts, in the folder set in Lectern's Settings or, if that one cannot be used, in one of its
+              own, and the list of these folders, to show you your transcripts;
+            </li>
             <li>the logins you make inside Lectern, see "Your logins" below;</li>
             <li>
               the name of the last lecture site you used, and the links waiting in your list, until each one is done,
@@ -138,6 +141,10 @@ export const PRIVACY_POLICY: LegalDocument = {
               opens {PROVIDERS.payment}'s payment page or customer portal in your browser. See "This website" below.
             </li>
           </ul>
+          <p>
+            If you press Write to us in Settings, Lectern opens a new email to {SITE.supportEmail} in your own mail app,
+            with Lectern's version and your system, macOS or Windows, in the subject. Nothing is sent until you send it.
+          </p>
           <p>Lectern sends no analytics, no crash reports, no recordings and no transcripts. When Lectern opens, macOS may run its own security checks
             with Apple; those come from macOS, not from Lectern.</p>
         </>

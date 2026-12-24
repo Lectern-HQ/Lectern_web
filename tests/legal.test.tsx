@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { PRIVACY_POLICY } from '../src/content/legal/privacy'
 import { TERMS_OF_USE } from '../src/content/legal/terms'
 import type { LegalDocument } from '../src/content/legal/types'
-import { CUSTOMER_PORTAL_URL, EMAIL_RETENTION, LICENCE, PRICING } from '../src/content/site'
+import { CUSTOMER_PORTAL_URL, EMAIL_RETENTION, LICENCE, PRICING, SITE } from '../src/content/site'
 
 /** The body of the section headed `heading`, as HTML */
 function section(document: LegalDocument, heading: string): string {
@@ -76,6 +76,17 @@ describe('privacy policy', () => {
 
     expect(logins).toContain('Lectern 0.4.1 and earlier has no login window')
     expect(logins.match(/cookies\.txt/g)).toHaveLength(1)
+  })
+
+  it('says where a transcript is kept when the folder for transcripts cannot be used', () => {
+    expect(section(PRIVACY_POLICY, 'What stays on your computer')).toContain('if that one cannot be used, in one of its own')
+  })
+
+  it('says what Write to us puts in the email, and that the student sends it', () => {
+    expect(sent).toContain('Write to us')
+    expect(sent).toContain(`email to ${SITE.supportEmail} in your own mail app`)
+    expect(sent).toContain('version and your system, macOS or Windows, in the subject')
+    expect(sent).toContain('Nothing is sent until you send it')
   })
 
   it('says how long emails to us are kept', () => {
