@@ -22,7 +22,7 @@ export const PRIVACY_POLICY: LegalDocument = {
   path: ROUTES.privacy,
   label: 'Privacy policy',
   summary:
-    'Your lectures, transcripts and logins stay on your computer. Lectern has no accounts, so we hold no profile of you. The app goes online only to download your lecture from its own site, to download the speech model once, to check for updates, to activate your licence key once when you enter it and free your Mac when you remove it, to list and free your Macs when you open them in Settings, and, on a Monthly or Yearly plan, to renew your licence.',
+    'Your lectures, transcripts and logins stay on your computer. Lectern has no accounts, so we hold no profile of you. The app goes online only to download your lecture from its own site, to download the speech model once, to check for updates, to activate your licence key once when you enter it and free your computer when you remove it, to list and free your computers when you open them in Settings, and, on a Monthly or Yearly plan, to renew your licence.',
   sections: [
     {
       heading: 'Who is responsible',
@@ -47,14 +47,15 @@ export const PRIVACY_POLICY: LegalDocument = {
               licence number;
             </li>
             <li>
-              in your macOS Keychain, so that reinstalling the app does not reset them: how many of your{' '}
-              {PRICING.freeLectures} free lectures you have used, the latest time Lectern has seen on your Mac's clock,
+              in your Mac's Keychain or in Windows Credential Manager, so that reinstalling the app does not reset
+              them: how many of your {PRICING.freeLectures} free lectures you have used, the latest time Lectern has
+              seen on your computer's clock,
               the licence number and dates of the newest key it has taken, and the random identifier made for this
               computer;
             </li>
             <li>the speech model, about {SPEECH_MODEL.size}.</li>
           </ul>
-          <p>We cannot see any of it. Nothing is uploaded to us. Lectern checks your licence key on your Mac; checking it sends nothing.</p>
+          <p>We cannot see any of it. Nothing is uploaded to us. Lectern checks your licence key on your computer; checking it sends nothing.</p>
         </>
       ),
     },
@@ -74,8 +75,8 @@ export const PRIVACY_POLICY: LegalDocument = {
           </p>
           <p>
             Lectern never sends your logins to anyone except the lecture's own site. You never type a password into
-            Lectern. If macOS asks for your Mac password, that dialog comes from macOS and Lectern never sees what you
-            type.
+            Lectern. On a Mac, if macOS asks for your Mac password, that dialog comes from macOS and Lectern never sees
+            what you type.
           </p>
         </>
       ),
@@ -103,14 +104,14 @@ export const PRIVACY_POLICY: LegalDocument = {
             <li>
               <strong>Our licence service, licence.{SITE.domain}.</strong> When you enter your licence key, Lectern
               sends it, once, your licence number and a random identifier made for this computer, so the service can
-              count the Macs your key is active on. When you remove the key, Lectern sends the same two to free this
+              count the computers your key is active on. When you remove the key, Lectern sends the same two to free this
               computer. On a Monthly, Semester or Yearly plan, your key keeps working for {LICENCE.renewalGraceDays} days after
               the end of the period you paid for. From the end of that period, while Lectern is open, it sends your
               licence number alone, at most once an hour, to renew the key, until it gets a renewed key or you remove
-              the key. That request carries nothing else about you or your Mac, except the app's name; like any
-              request, it shows your IP address and the time. Only when you open Your Macs in Settings, Licence does Lectern send the key itself,
-              which contains your email address, to list the Macs it is active on and free the one you choose, as the
-              Your Macs page on this website does; the service checks the key and keeps nothing of it. Lectern sends
+              the key. That request carries nothing else about you or your computer, except the app's name; like any
+              request, it shows your IP address and the time. Only when you open the list of your computers in Settings, Licence does Lectern send the key
+              itself, which contains your email address, to list the computers it is active on and free the one you
+              choose, as the Your computers page on this website does; the service checks the key and keeps nothing of it. Lectern sends
               the key nowhere else.
             </li>
             <li>
@@ -157,10 +158,10 @@ export const PRIVACY_POLICY: LegalDocument = {
             date each was activated, until that computer is freed or the key is revoked. For a revoked key, it keeps the
             licence number, the date and the reason, so the key stays refused. It keeps no email address and no key.
             If you lost your key, the lost key page sends it the email address and receipt number you type, so it can ask {PROVIDERS.payment} for the matching purchase; it
-            keeps neither. The Your Macs page, and Your Macs in the app's Settings, send it the licence key, to list the
-            Macs the key is active on and free the one you choose; it checks the key and keeps nothing of it. For each
-            Mac freed there, it keeps the licence number and the date for one year, so a key can free only{' '}
-            {PRICING.remoteFreesPerYear} Macs a year that way. Its error reports contain no email address and no IP
+            keeps neither. The Your computers page, and the list of computers in the app's Settings, send it the licence
+            key, to list the computers the key is active on and free the one you choose; it checks the key and keeps
+            nothing of it. For each computer freed there, it keeps the licence number and the date for one year, so a
+            key can free only {PRICING.remoteFreesPerYear} computers a year that way. Its error reports contain no email address and no IP
             address. It uses your IP address only to limit how many requests one address can make;{' '}
             {PROVIDERS.licences} handles that address under its own privacy policy.
           </p>
@@ -204,7 +205,7 @@ export const PRIVACY_POLICY: LegalDocument = {
           {PROVIDERS.hosting} and {PROVIDERS.licences} keep their own, as described above. Purchase records: {PURCHASE_RECORD_YEARS}{' '}
           years after the purchase, as French accounting law requires, then deleted. Activations: the licence number,
           the computer's random identifier and the date, until you remove the key on that computer while it is online, you free it on the Your
-          Macs page or in the app's Settings, we free it at your request, or the key is revoked. Macs freed on the Your Macs page or in the app's Settings: the licence
+          computers page or in the app's Settings, we free it at your request, or the key is revoked. Computers freed on the Your computers page or in the app's Settings: the licence
           number and the date, for one year. Revoked keys: the licence number, the date and the reason, for as long as the
           key must stay refused. Emails you send us: {EMAIL_RETENTION}. Everything the app stores on your computer stays there until you delete it.
         </p>

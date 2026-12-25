@@ -11,9 +11,29 @@ export const HOME_NAV: readonly NavItem[] = [
   { label: 'Questions', href: anchor(SECTION_IDS.faq) },
 ]
 
+/** The download block's words; the requirement lines are in site.ts */
+export const DOWNLOAD = {
+  mac: 'Download for Mac',
+  windows: 'Download for Windows',
+  /** The header's button, which jumps to the block so each visitor picks their system */
+  header: 'Download',
+  windowsProcessor: 'Needs an Intel or AMD processor with AVX2, as most PCs from 2015 onward have. Not for ARM PCs.',
+} as const
+
+/**
+ * While the Windows installer is not signed, Windows SmartScreen warns before it runs. The note under the Windows
+ * button and the FAQ entry both come from here; remove both once the installer is signed.
+ */
+export const UNSIGNED_WINDOWS = {
+  note: 'Windows may say it protected your PC, as the installer is not signed yet. Choose More info, then Run anyway.',
+  question: 'Windows says it protected my PC. What do I do?',
+  answer:
+    'Windows shows this for new apps it does not know well yet, and the Lectern installer is not signed yet. Choose More info, then Run anyway, and the installer starts. It can show again after an update.',
+} as const
+
 export const HERO = {
   title: 'Your lecture, written down.',
-  /** Shown before the DMG's SHA-256, under the release summary */
+  /** Shown before the DMG's SHA-256, under the Mac download */
   checksumLabel: 'SHA-256',
   lede: 'Give Lectern the recording. It writes down everything your teacher said, with the time next to every passage. Search it, skim it, quote it.',
   recording: { title: 'Macroeconomics, week 6', duration: '1 h 45 min' },
@@ -71,7 +91,7 @@ export const YOURS = {
   actions: [
     { title: 'Copy it.', body: 'Paste a passage straight into your notes.' },
     { title: 'Export it.', body: 'As plain text or as subtitles.' },
-    { title: 'Keep it.', body: 'Saved on your Mac, with the date and the language.' },
+    { title: 'Keep it.', body: 'Saved on your computer, with the date and the language.' },
   ],
 } as const
 

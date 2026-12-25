@@ -40,30 +40,31 @@ export const TERMS_OF_USE: LegalDocument = {
         <>
           <p>
             We give you a personal, non-exclusive, non-transferable licence to install and use Lectern on{' '}
-            up to {PRICING.macsPerLicence} Macs that you own or control. You may not sell, rent, copy or share the app or your licence key, and you may
+            up to {PRICING.macsPerLicence} computers, Mac or Windows, that you own or control. You may not sell, rent, copy or share the app or your licence key, and you may
             not reverse engineer the app except where the law allows it.
           </p>
           <p>
-            Your licence key is checked on your Mac. A Monthly, Semester or Yearly key keeps working for{' '}
+            Your licence key is checked on your computer. A Monthly, Semester or Yearly key keeps working for{' '}
             {LICENCE.renewalGraceDays} days after the end of the period you paid for, and Lectern renews it online
             during that time, as the{' '}
             <TextLink inline href={ROUTES.privacy}>
               privacy policy
             </TextLink>{' '}
-            explains. If the key cannot be renewed, because the plan was cancelled or not paid or because your Mac
-            stayed offline, Lectern goes back to any free lectures you have left once the key ends, until the key is
-            renewed or you buy a plan. Lectern counts your free lectures on your Mac.
+            explains. If the key cannot be renewed, because the plan was cancelled or not paid or because your
+            computer stayed offline, Lectern goes back to any free lectures you have left once the key ends, until the key is
+            renewed or you buy a plan. Lectern counts your free lectures on your computer.
           </p>
         </>
       ),
     },
     {
-      heading: 'Moving your key to another Mac',
+      heading: 'Moving your key to another computer',
       body: (
         <p>
-          Entering your key in Lectern activates it on that Mac. To move it to another Mac, open Lectern on a Mac you no
-          longer use and remove the key in Settings, Licence: that frees the Mac, and you can enter the key on the other
-          one. If you can no longer open Lectern on it, free it on the <YourMacsLink inline>Your Macs page</YourMacsLink>{' '}
+          Entering your key in Lectern activates it on that computer. To move it to another computer, open Lectern on
+          one you no longer use and remove the key in Settings, Licence: that frees it, and you can enter the key on the
+          other one. If you can no longer open Lectern on it, free it on the{' '}
+          <YourMacsLink inline>Your computers page</YourMacsLink>{' '}
           with your key, up to {PRICING.remoteFreesPerYear} times a year. Past that, write to {SITE.supportEmail} and we will
           free it.
         </p>
