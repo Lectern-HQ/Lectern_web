@@ -15,10 +15,11 @@ const DESIGN_NOTES = {
 
 describe("the copy of the app's plans", () => {
   it('has the shape the site reads, and no payment link', () => {
-    expect(Object.keys(appPlans).sort()).toEqual(['currency', 'licence', 'manage', 'plans', 'support', 'vatNote'])
+    expect(Object.keys(appPlans).sort()).toEqual(['currency', 'download', 'licence', 'manage', 'plans', 'support', 'vatNote'])
     expect(appPlans.currency).toBe('EUR')
     expect(appPlans.support).toMatch(/^[^@\s]+@[^@\s]+\.[a-z]+$/)
     expect(new URL(appPlans.manage).origin).toBe('https://billing.stripe.com')
+    expect(new URL(appPlans.download).origin).toBe(`https://${SITE.domain}`)
     expect(appPlans.plans.map((plan) => plan.id)).toEqual(['monthly', 'semester', 'yearly'])
     for (const plan of appPlans.plans) {
       expect(Object.keys(plan).every((key) => ['id', 'name', 'badge', 'amount', 'months', 'per', 'note'].includes(key))).toBe(true)
