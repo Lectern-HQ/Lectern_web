@@ -5,7 +5,7 @@ import { DownloadOptions } from '../src/components/home/DownloadOptions'
 import { DocumentPage } from '../src/components/layout/DocumentPage'
 import { DOWNLOADS_CLOSED_LABEL, SiteHeader } from '../src/components/layout/SiteHeader'
 import { FAQ, checkDownloadEntry } from '../src/content/faq'
-import { DOWNLOAD, UNSIGNED_WINDOWS } from '../src/content/home'
+import { DOWNLOAD, WINDOWS_WARNING } from '../src/content/home'
 import {
   DOWNLOADS_OPEN,
   MAC_REQUIREMENT,
@@ -109,7 +109,7 @@ describe('the download block', () => {
     return renderToStaticMarkup(<DownloadOptions macUrl={macUrl} macSha256={DMG_SHA256} windowsUrl={windowsUrl} />)
   }
 
-  it('offers the Mac and the Windows download, each with its lines, and the note on the unsigned installer', () => {
+  it('offers the Mac and the Windows download, each with its lines, and the note on the Windows warning', () => {
     const html = block(DMG_URL, WINDOWS_URL)
 
     expect(html).toContain(`href="${DMG_URL}"`)
@@ -119,7 +119,7 @@ describe('the download block', () => {
     expect(html).toContain(MAC_REQUIREMENT)
     expect(html).toContain(WINDOWS_REQUIREMENT)
     expect(html).toContain(DMG_SHA256)
-    expect(html).toContain('More info, then Run anyway')
+    expect(html).toContain('check that the publisher is Luca Martinet, then choose Run anyway')
   })
 
   it('offers only the Mac while the published release has no Windows installer', () => {
@@ -138,7 +138,7 @@ describe('the download block', () => {
   })
 
   it('has the FAQ entry on the Windows warning, from the same place as the note', () => {
-    expect(FAQ.map(({ question }) => question)).toContain(UNSIGNED_WINDOWS.question)
+    expect(FAQ.map(({ question }) => question)).toContain(WINDOWS_WARNING.question)
   })
 })
 

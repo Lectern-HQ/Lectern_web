@@ -3,7 +3,7 @@ import { LostKeyLink } from '../components/lostKey/LostKeyLink'
 import { TextLink } from '../components/ui/TextLink'
 import { YourMacsLink } from '../components/yourMacs/YourMacsLink'
 import { ROUTES } from '../routes'
-import { UNSIGNED_WINDOWS } from './home'
+import { WINDOWS_WARNING } from './home'
 import { LANGUAGES, PRICING, RELEASE, SITE, SPEECH_MODEL, formatList, formatPrice } from './site'
 
 export interface FaqEntry {
@@ -58,7 +58,7 @@ export const FAQ: readonly FaqEntry[] = [
     question: 'Which computers does it run on?',
     answer: `Macs with macOS ${RELEASE.minMacOS} or later, with Apple Silicon or Intel; Intel Macs transcribe more slowly, on the processor. PCs with ${RELEASE.windows} and an Intel or AMD processor with AVX2, which most PCs from 2015 onward have. PCs with an ARM processor, such as Snapdragon laptops, are not supported.`,
   },
-  { question: UNSIGNED_WINDOWS.question, answer: UNSIGNED_WINDOWS.answer },
+  { question: WINDOWS_WARNING.question, answer: WINDOWS_WARNING.answer },
   // Only while downloads are open, as there is no file to check before
   ...(RELEASE.downloadSha256 === null ? [] : [checkDownloadEntry(RELEASE.downloadSha256)]),
   {

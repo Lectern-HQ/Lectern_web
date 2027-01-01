@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { DOWNLOAD, HERO, UNSIGNED_WINDOWS } from '../../content/home'
+import { DOWNLOAD, HERO, WINDOWS_WARNING } from '../../content/home'
 import { MAC_REQUIREMENT, WINDOWS_REQUIREMENT } from '../../content/site'
 import { DOWNLOADS_CLOSED_LABEL } from '../layout/SiteHeader'
 import { ButtonLink } from '../ui/ButtonLink'
@@ -42,7 +42,7 @@ export function DownloadOptions({ macUrl, macSha256, windowsUrl }: DownloadOptio
         <DownloadOption href={windowsUrl} label={DOWNLOAD.windows}>
           <span>{WINDOWS_REQUIREMENT}</span>
           <span>{DOWNLOAD.windowsProcessor}</span>
-          <span>{UNSIGNED_WINDOWS.note}</span>
+          <span>{WINDOWS_WARNING.note}</span>
         </DownloadOption>
       )}
     </div>
