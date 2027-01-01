@@ -21,14 +21,14 @@ export const DOWNLOAD = {
 } as const
 
 /**
- * While the Windows installer is not signed, Windows SmartScreen warns before it runs. The note under the Windows
- * button and the FAQ entry both come from here; remove both once the installer is signed.
+ * The Windows installer is signed, but Windows SmartScreen may still warn before it runs while Lectern is new. The
+ * note under the Windows button and the FAQ entry both come from here; remove both once the warning no longer shows.
  */
-export const UNSIGNED_WINDOWS = {
-  note: 'Windows may say it protected your PC, as the installer is not signed yet. Choose More info, then Run anyway.',
+export const WINDOWS_WARNING = {
+  note: 'Windows may say it protected your PC while Lectern is new. Choose More info, check that the publisher is Luca Martinet, then choose Run anyway.',
   question: 'Windows says it protected my PC. What do I do?',
   answer:
-    'Windows shows this for new apps it does not know well yet, and the Lectern installer is not signed yet. Choose More info, then Run anyway, and the installer starts. It can show again after an update.',
+    'Windows can show this for new apps it does not know well yet, even though the Lectern installer is signed. Choose More info and check that the publisher is Luca Martinet. If it is, choose Run anyway and the installer starts. If it is not, do not run the file. The warning can show again after an update.',
 } as const
 
 export const HERO = {
