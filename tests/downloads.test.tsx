@@ -15,7 +15,7 @@ import {
   downloadUrlFor,
   requirementLine,
 } from '../src/content/site'
-import { DOWNLOAD_PAGE } from '../src/routes'
+import { DOWNLOAD_PAGE, SECTION_IDS, anchor } from '../src/routes'
 import release from 'virtual:release'
 
 const DMG_URL = 'https://github.com/Lectern-HQ/Lectern_web/releases/download/v0.4.2/Lectern_mac_universal.dmg'
@@ -62,6 +62,7 @@ describe('the FAQ answer on checking the download', () => {
     const html = renderToStaticMarkup(<>{checkDownloadEntry(DMG_SHA256).answer}</>)
 
     expect(html).toContain('shasum -a 256')
+    expect(html).not.toContain('top of this page')
     expect(html).toContain(DMG_SHA256)
   })
 })
@@ -106,10 +107,10 @@ describe('the requirement line', () => {
 
 describe('the download block', () => {
   function block(macUrl: string | null, windowsUrl: string | null): string {
-    return renderToStaticMarkup(<DownloadOptions macUrl={macUrl} macSha256={DMG_SHA256} windowsUrl={windowsUrl} />)
+    return renderToStaticMarkup(<DownloadOptions macUrl={macUrl} windowsUrl={windowsUrl} />)
   }
 
-  it('offers the Mac and the Windows download, each with its lines, and the note on the Windows warning', () => {
+  it('offers the Mac and the Windows download, each with its requirement, and one line on Windows that leads to the questions', () => {
     const html = block(DMG_URL, WINDOWS_URL)
 
     expect(html).toContain(`href="${DMG_URL}"`)
@@ -118,8 +119,16 @@ describe('the download block', () => {
     expect(html).toContain(DOWNLOAD.windows)
     expect(html).toContain(MAC_REQUIREMENT)
     expect(html).toContain(WINDOWS_REQUIREMENT)
-    expect(html).toContain(DMG_SHA256)
-    expect(html).toContain('check that the publisher is Luca Martinet, then choose Run anyway')
+    expect(html).toContain('Not for ARM PCs.')
+    expect(html).toContain(`href="${anchor(SECTION_IDS.faq)}"`)
+  })
+
+  it('leaves the checksum, processor and warning details to the FAQ', () => {
+    const html = block(DMG_URL, WINDOWS_URL)
+
+    expect(html).not.toContain('SHA-256')
+    expect(html).not.toContain('AVX2')
+    expect(html).not.toContain('Run anyway')
   })
 
   it('offers only the Mac while the published release has no Windows installer', () => {
@@ -127,7 +136,7 @@ describe('the download block', () => {
 
     expect(html).toContain(DOWNLOAD.mac)
     expect(html).not.toContain(DOWNLOAD.windows)
-    expect(html).not.toContain('Run anyway')
+    expect(html).not.toContain('ARM')
   })
 
   it('carries no link while downloads are closed', () => {
@@ -137,7 +146,7 @@ describe('the download block', () => {
     expect(html).not.toContain('href=')
   })
 
-  it('has the FAQ entry on the Windows warning, from the same place as the note', () => {
+  it('has the FAQ entry on the Windows warning that its line points to', () => {
     expect(FAQ.map(({ question }) => question)).toContain(WINDOWS_WARNING.question)
   })
 })
