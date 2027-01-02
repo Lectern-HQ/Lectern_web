@@ -96,10 +96,21 @@ describe('privacy policy', () => {
     expect(emails).toContain('meet our legal obligations or settle a dispute. We never use it for advertising.')
     expect(section(PRIVACY_POLICY, 'Why we may use this data')).toContain('(article 6(1)(c) GDPR)')
     expect(section(PRIVACY_POLICY, 'Why we may use this data')).toContain('defending our rights (article 6(1)(f) GDPR)')
-    expect(emails).toContain('Cloudflare receives emails to our addresses')
-    expect(emails).toContain('Gmail, run by Google')
+    expect(emails).toContain(
+      'Cloudflare receives emails to our addresses and passes them on to our mailbox, which is at Resend. We also answer you from there.',
+    )
     expect(section(PRIVACY_POLICY, 'Why we may use this data')).toContain('Emails about a purchase or a licence')
-    expect(section(PRIVACY_POLICY, 'Who receives it')).toContain('and Google. We do not sell data')
+  })
+
+  it('says who runs our mailbox, where, and what protects the transfer', () => {
+    const recipients = section(PRIVACY_POLICY, 'Who receives it')
+
+    expect(recipients).toContain('and Resend. We do not sell data')
+    expect(recipients).toContain(
+      'Our mailbox is provided by Plus Five Five, Inc., which runs Resend, in the United States. Resend stores emails there. It says it complies with the EU-US Data Privacy Framework, and its contract with us includes the European Commission',
+    )
+    expect(recipients).toContain('standard contractual clauses, which also cover transfers from Switzerland.')
+    expect(recipients).not.toContain('Google')
   })
 
   it('says how long emails to us are kept', () => {
