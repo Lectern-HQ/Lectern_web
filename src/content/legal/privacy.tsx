@@ -206,8 +206,8 @@ export const PRIVACY_POLICY: LegalDocument = {
             send us your password, or a lecture you are not allowed to share.
           </p>
           <p>
-            {PROVIDERS.licences} receives emails to our addresses and passes them on to our mailbox, which is at Gmail,
-            run by {PROVIDERS.email}.
+            {PROVIDERS.licences} receives emails to our addresses and passes them on to our mailbox, which is at{' '}
+            {PROVIDERS.email}. We also answer you from there.
           </p>
         </>
       ),
@@ -241,9 +241,10 @@ export const PRIVACY_POLICY: LegalDocument = {
             downloads the model from it directly, and its own privacy policy covers that request. {PROVIDERS.payment}{' '}
             processes payments in the European Union. Cloudflare, Inc., which runs our licence service, is based in the
             United States and is also certified under the EU-US and Swiss-US Data Privacy Frameworks.{' '}
-            {PROVIDERS.licences} also passes on the emails you send us. Our mailbox is provided by Google Ireland
-            Limited, in Ireland. {PROVIDERS.email} may also process emails in the United States, and is certified under
-            the EU-US and Swiss-US Data Privacy Frameworks.
+            {PROVIDERS.licences} also passes on the emails you send us. Our mailbox is provided by Plus Five
+            Five, Inc., which runs {PROVIDERS.email}, in the United States. {PROVIDERS.email} stores emails there. It
+            says it complies with the EU-US Data Privacy Framework, and its contract with us includes the European
+            Commission's standard contractual clauses, which also cover transfers from Switzerland.
           </p>
         </>
       ),
