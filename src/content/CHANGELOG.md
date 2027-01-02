@@ -4,6 +4,54 @@ All notable changes to the Lectern app. The format follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+## [1.0.0] - 2027-01-01
+
+The first official version of Lectern: a new, simpler look, an app for Windows, and support for Intel Macs. You now log in to your lecture site in a window inside Lectern, so after updating, log in there once. Version 0.4.2 was never published; its changes are part of this version.
+
+### Added
+- Lectern for Windows, on 64-bit PCs with Windows 10 or 11. It is not made for PCs with an ARM chip (such as Snapdragon), and it tells you when it opens if your processor is too old to transcribe.
+- The Windows installer, `Lectern_windows_setup.exe`, is signed. Windows can still ask before opening it while the version is new: choose More info, then Run anyway.
+- Lectern for Intel Macs, with macOS 13 or later. Transcribing takes much longer there than on Apple Silicon.
+- Log in to your lecture site inside Lectern, in a window of its own. The login stays on this computer until you sign out in Settings.
+- Several lectures, one after another: while Lectern transcribes one, paste another link and press Add. One that does not work is skipped, with the reason under it, and the rest go on.
+- If you quit before all your lectures are done, Lectern keeps their links. Nothing starts again until you say so.
+- Search a transcript with Cmd+F, or Ctrl+F on Windows. Accents no longer matter: geneve also finds Genève.
+- Write to us, in Settings, opens an email to our support address in your own mail app.
+
+### Changed
+- Lectern no longer reads your browser's login, so your Mac no longer asks for your browser's key or for Full Disk Access. If the login window does not work for your site, turn on "Use a browser's login instead" in Settings.
+- A simpler look, in light and dark. The sidebar is gone: everything starts from the home page, and every other page has a way back at the top.
+- All your lectures are on the home page, under the link. Open, copy, save, show or delete each one from its menu.
+- While Lectern works, the home page shows the lecture's title, a bar with the percent, and the time left while it transcribes, instead of a list of steps.
+- A transcript has a page of its own, where Search, Copy all and Save a copy (Export before) stay at the top while you scroll.
+- When a lecture does not work, Lectern says why in a few words, with buttons for what you can do next.
+- That your teacher allows downloading the recording is now a box to tick under the link, instead of a question. Nothing starts without it.
+- A licence key works on up to 3 computers, Mac or Windows in any mix. The key you have keeps working.
+- Settings is one page instead of four tabs. Privacy has its own page, with everything Lectern keeps and sends.
+- New prices: Monthly €5 a month, Semester €25 every 6 months (€4.17 a month) and Yearly €45 a year (€3.75 a month, saves €15).
+- The three plans are one short list, with the field for your key under it. Once you have a plan, you find it in Settings.
+- Setting up Lectern on a new computer is shorter: a welcome, then the download of the speech model (about 1.6 GB).
+- Lectures start with Detect automatically instead of English. A language you chose in Settings stays. If a recording begins with a long clip in another language, choose the language yourself.
+
+### Removed
+- The History page. Your lectures are on the home page instead.
+- Dropping a `cookies.txt` on the window. Logging in inside Lectern replaces it.
+
+### Fixed
+- The time left is no longer far too long at the start of a transcription.
+- Subtitle credits that nobody said, such as "Sous-titrage ST' 501", are left out of new transcripts. They could appear where there is only noise in the room, for example during the break.
+- A short sentence that the speech model repeats again and again, for example while people talk far from the microphone after the lecture, now appears once.
+- If Lectern cannot save in your folder for transcripts, it says so before it downloads anything, and names the folder.
+- If that folder goes away while Lectern works, for example on a disk you unplugged, the transcript is kept and listed with your lectures. Before, it was lost.
+- When Lectern cannot read a folder with your transcripts, the home page says which one and what to do. Before, your lectures were just missing.
+- If transcribing on the graphics chip fails, Lectern tries once more without it instead of stopping.
+- When an update cannot be installed, Lectern says why and what to do. Before, it always told you to check your internet connection.
+- A full disk or a crash while Lectern saves your settings no longer loses them or your licence key.
+
+### Security
+- Settings shows the computers your key is active on only when you press Show your computers, because asking for them sends your key to our licence service.
+- In Settings, you can no longer choose a folder for transcripts that belongs to another account on your Mac, or that every account can change.
+
 ## [0.4.1] - 2026-11-08
 
 ### Added
@@ -118,7 +166,8 @@ The first beta for macOS (Apple Silicon, macOS 13 or later).
 - The window has no permissions of its own: the app's core runs every tool, reads every file and opens every dialog.
 - The bundled tools are pinned and checked: yt-dlp's signature, the built ffmpeg (LGPL) and whisper.cpp; every binary is signed with the hardened runtime.
 
-[Unreleased]: https://github.com/Lectern-HQ/lectern/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/Lectern-HQ/lectern/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/Lectern-HQ/lectern/compare/v0.4.1...v1.0.0
 [0.4.1]: https://github.com/Lectern-HQ/lectern/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/Lectern-HQ/lectern/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/Lectern-HQ/lectern/compare/v0.2.0...v0.3.0
