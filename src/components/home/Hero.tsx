@@ -13,7 +13,8 @@ export function Hero() {
       </div>
 
       <div className="flex flex-wrap items-start justify-between gap-8">
-        <p className="max-w-[35ch] animate-rise type-lede [animation-delay:.25s]">{HERO.lede}</p>
+        {/* In em, as ch changes with the font: three full lines that still fit beside the downloads at 1280px */}
+        <p className="max-w-[22.6em] animate-rise type-lede text-balance [animation-delay:.25s]">{HERO.lede}</p>
         <div id={SECTION_IDS.download} className="flex scroll-mt-28 animate-rise flex-col gap-4 max-compact:w-full [animation-delay:.4s]">
           <span className="text-[17px] font-medium">{freeTrialNote()}</span>
           <DownloadOptions macUrl={RELEASE.downloadUrl} windowsUrl={RELEASE.windowsUrl} />
