@@ -311,6 +311,18 @@
         height: calc(6 * min(100vh, 900px));
         height: calc(6 * min(100dvh, 900px));
         view-timeline: --story block;
+        /* The first scene is centred in the pinned screen, so the empty top of that screen slides under the hero */
+        --story-overlap: max(0px, min(100dvh, 900px) / 2 - 200px);
+        margin-top: calc(-1 * var(--story-overlap));
+        /* Links to the story still land where the hero is out of view */
+        scroll-margin-top: calc(-1 * var(--story-overlap));
+      }
+
+      /* The scene's picture goes below its text, which then starts higher */
+      @media (max-width: 875px) {
+        .story-stage {
+          --story-overlap: max(0px, min(100dvh, 900px) / 2 - 260px);
+        }
       }
 
       .story-pin {
