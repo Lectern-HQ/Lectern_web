@@ -41,6 +41,10 @@ describe('LostKeyForm', () => {
     expect(page).not.toContain('disabled=""')
   })
 
+  it('says which receipts are matched', () => {
+    expect(LOST_KEY_COPY.receiptHint).toContain('first or your latest receipt')
+  })
+
   it('waits while a search runs', () => {
     expect(form(true)).toContain('disabled=""')
   })
@@ -71,6 +75,9 @@ describe('LostKeyResult', () => {
 
   it.each<[LostKeyState, string]>([
     [{ status: 'notFound' }, LOST_KEY_COPY.notFound],
+    [{ status: 'inactive' }, LOST_KEY_COPY.inactive],
+    [{ status: 'processing' }, LOST_KEY_COPY.processing],
+    [{ status: 'tooManyTries' }, LOST_KEY_COPY.tooManyTries],
     [{ status: 'failed' }, LOST_KEY_COPY.failed],
   ])('gives one message with the support address for %j', (state, text) => {
     const page = result(state)
@@ -78,6 +85,10 @@ describe('LostKeyResult', () => {
     expect(page).toContain('role="alert"')
     expect(page).toContain(text)
     expect(page).toContain(`mailto:${SITE.supportEmail}`)
+  })
+
+  it('links the customer portal for a plan that is not active', () => {
+    expect(result({ status: 'inactive' })).toContain(`href="${CUSTOMER_PORTAL_URL}"`)
   })
 })
 

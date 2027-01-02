@@ -62,7 +62,7 @@ export const TERMS_OF_USE: LegalDocument = {
       body: (
         <p>
           Entering your key in Lectern activates it on that computer. To move it to another computer, open Lectern on
-          one you no longer use and remove the key in Settings, Licence: that frees it, and you can enter the key on the
+          one you no longer use and remove the key in Settings: that frees it, and you can enter the key on the
           other one. If you can no longer open Lectern on it, free it on the{' '}
           <YourMacsLink inline>Your computers page</YourMacsLink>{' '}
           with your key, up to {PRICING.remoteFreesPerYear} times a year. Past that, write to {SITE.supportEmail} and we will
@@ -75,7 +75,7 @@ export const TERMS_OF_USE: LegalDocument = {
       body: (
         <>
           <p>
-            Lectern downloads recordings with the login you already have. You are responsible for what you download and
+            Lectern downloads recordings with your own login for the lecture's site. You are responsible for what you download and
             transcribe. In particular:
           </p>
           <ul>
@@ -135,7 +135,7 @@ export const TERMS_OF_USE: LegalDocument = {
               {portalHost}
             </TextLink>{' '}
             with the email address you paid with. After you pay, your licence key appears on screen; paste it into
-            Lectern under Settings, Licence. Your transcripts stay yours
+            Lectern, in Settings. Your transcripts stay yours
             whether or not you have a plan.
           </p>
         </>

@@ -24,8 +24,9 @@ export function HomePage() {
           compactOnNarrow
         />
       </div>
-      <Hero />
-      <main id={SECTION_IDS.main}>
+      {/* The margin keeps the title clear of the sticky header after Skip to content */}
+      <main id={SECTION_IDS.main} className="scroll-mt-28">
+        <Hero />
         <ScrollStory />
         <PricingSection />
         <YoursSection />

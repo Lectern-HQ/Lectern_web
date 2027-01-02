@@ -57,19 +57,19 @@ export const STORY = {
   },
   link: {
     title: 'Get the recording.',
-    body: "Download your lecture from your university's site, the way you already do. Paste its link into Lectern.",
+    body: "Paste your lecture's link into Lectern. The first time, you log in to its site in a window inside Lectern. Then Lectern downloads the recording for you.",
   },
   model: {
     title: 'Add the speech model.',
     body: 'Lectern downloads it the first time you use the app. You only do this once.',
   },
   progress: {
-    title: 'Press start.',
-    body: 'Choose the language and let it run. You see each step as it happens.',
+    title: 'Press Transcribe.',
+    body: 'Choose the language and let it run. You see how far it is and about how long is left, and you can keep using your computer.',
   },
   search: {
     title: 'Type a word. Land on the minute.',
-    body: 'Search for a term and see every time it came up, each with its timestamp. Jump to that moment in the recording, or just read. Long breaks are skipped and marked, so the page reads like notes.',
+    body: 'Search for a term and see every time it came up, each with its timestamp. Find that moment in the recording, or just read. Long breaks are skipped and marked, so the page reads like notes.',
   },
 } as const
 
@@ -84,13 +84,13 @@ export const NOTES_PAGE = {
 } as const
 
 /** The term searched in the transcript mockup */
-export const SAMPLE_SEARCH = { term: 'exchange rate', position: '3 of 12' } as const
+export const SAMPLE_SEARCH = { term: 'exchange rate', position: '1 of 3' } as const
 
 export const YOURS = {
   title: 'Yours to keep.',
   actions: [
     { title: 'Copy it.', body: 'Paste a passage straight into your notes.' },
-    { title: 'Export it.', body: 'As plain text or as subtitles.' },
+    { title: 'Save a copy.', body: 'As plain text or as subtitles.' },
     { title: 'Keep it.', body: 'Saved on your computer, with the date and the language.' },
   ],
 } as const
@@ -99,27 +99,34 @@ export type TranscriptEntry =
   | { kind: 'speech'; time: string; text: string }
   | { kind: 'pause'; minutes: number }
 
-const SAMPLE_PAUSE_MINUTES = 17
+/** The link pasted in the app mockups, as the app shows it: without https:// */
+export const SAMPLE_LINK = 'mediaserver.unige.ch/play/311754'
 
-/** The sample lecture shown in the hero and in the app mockups. */
+/** The lectures listed on the app's home page in the mockups */
+export const SAMPLE_LECTURES = [
+  { title: 'Macroeconomics II, Lecture 6', duration: '1h 32min', date: '6 Oct' },
+  { title: 'Contract law, Lecture 4', duration: '1h 45min', date: '2 Oct' },
+  { title: 'Statistics for social sciences, Lecture 3', duration: '52 min', date: '30 Sep' },
+] as const
+
+/** The sample lecture shown in the app mockups. */
 export const SAMPLE_LECTURE = {
   title: 'Macroeconomics II, Lecture 7',
   language: 'English',
   date: '13 Oct 2026',
   duration: '1h 45min',
-  pauseMinutes: SAMPLE_PAUSE_MINUTES,
   entries: [
     {
       kind: 'speech',
       time: '0:38:41',
-      text: 'The Mandel-Fleming model extends the IS-LM framework to an open economy. The key addition is the exchange rate.',
+      text: 'The Mundell-Fleming model extends the IS-LM framework to an open economy. The key addition is the exchange rate.',
     },
     {
       kind: 'speech',
       time: '0:39:36',
       text: 'Let us start with a fixed exchange rate. If the government spends more, income rises.',
     },
-    { kind: 'pause', minutes: SAMPLE_PAUSE_MINUTES },
+    { kind: 'pause', minutes: 17 },
     { kind: 'speech', time: '0:58:07', text: 'Welcome back. Now the second case, a floating exchange rate.' },
     { kind: 'speech', time: '0:59:15', text: 'Higher spending pushes up the interest rate. Capital flows in.' },
   ] satisfies readonly TranscriptEntry[],

@@ -10,7 +10,7 @@ export const YOUR_MACS_COPY = {
   title: 'Your computers',
   subtitle: 'See the computers your licence key is active on, and free one you no longer have.',
   keyLabel: 'Licence key',
-  keyHint: 'Paste the key from your thank-you page or from Lectern, Settings, Licence. It is only used to find your computers, and it is not kept.',
+  keyHint: 'Paste the key you got on the thank-you page. It is only used to find your computers, and it is not kept.',
   submit: 'Show my computers',
   loading: 'Looking for your computers…',
   activated: (date: string) => `Activated ${date}`,
@@ -21,7 +21,7 @@ export const YOUR_MACS_COPY = {
   freeing: 'Freeing…',
   none: 'Your key is not active on any computer. Enter it in Lectern to activate it.',
   freesLeft: (count: number) =>
-    `You can free ${moreMacs(count)} from here this year (${PRICING.remoteFreesPerYear} a year). Removing the key in Lectern, Settings, Licence frees a computer without counting.`,
+    `You can free ${moreMacs(count)} from here this year (${PRICING.remoteFreesPerYear} a year). Removing the key in Lectern, in Settings, frees that computer without counting.`,
   noFreesLeft: (date: string) =>
     `You have freed ${PRICING.remoteFreesPerYear} computers from here this year; the next one is possible on ${date}. Until then, remove the key in Lectern on that computer, or write to`,
   stillWorks:

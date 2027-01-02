@@ -27,7 +27,7 @@ export function NotesSheet() {
             </div>
             <div className={cn('a-fill absolute inset-0 flex items-center gap-2.5', `a-step-${step}`)}>
               <span className="text-xs text-subtle tabular-nums">{time}</span>
-              <span className="rounded-xs bg-selection px-1.5 font-serif text-xl shadow-[0_0_0_1px_var(--color-focus)]">
+              <span className="rounded-xs bg-selection px-1.5 font-serif text-xl shadow-[0_0_0_1px_#8fa3ab]">
                 {fill}
               </span>
             </div>

@@ -36,6 +36,16 @@ export function Spinner() {
   )
 }
 
+/** The spinner and what the page is waiting for */
+export function Loading({ text }: { text: string }) {
+  return (
+    <div role="status" className="flex items-center gap-4">
+      <Spinner />
+      <p>{text}</p>
+    </div>
+  )
+}
+
 /** A warning triangle for messages that need attention */
 export function WarningIcon() {
   return (
@@ -55,7 +65,7 @@ export function WarningIcon() {
   )
 }
 
-/** A tinted box for the states that need attention: still clearing, expired, or failed */
+/** A tinted box for the states that need attention: still clearing, expired, not active, or failed */
 export function Panel({ children }: { children: ReactNode }) {
   return <div className="flex items-start gap-4 rounded-lg bg-mist px-6 py-5">{children}</div>
 }

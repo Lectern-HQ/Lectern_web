@@ -35,6 +35,15 @@ describe('ThanksContent', () => {
     expect(html).not.toContain(THANKS_COPY.failed)
   })
 
+  it('says when the plan is not active or not paid, with the portal link', () => {
+    const html = render({ status: 'inactive' })
+
+    expect(html).toContain(THANKS_COPY.inactive)
+    expect(html).toContain('role="alert"')
+    expect(html).toContain(`href="${CUSTOMER_PORTAL_URL}"`)
+    expect(html).not.toContain(THANKS_COPY.failed)
+  })
+
   it('keeps the generic message and the lost key line for other failures', () => {
     const html = render({ status: 'failed' })
 

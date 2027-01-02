@@ -12,6 +12,12 @@
   padding: 96px 32px;
 }
 
+@media (max-width: 700px) {
+  .story-picture {
+    zoom: 0.82;
+  }
+}
+
 .story-hint {
   display: none;
 }
@@ -282,19 +288,19 @@
 @keyframes story-hit-4 {
   0% {
     background-color: transparent;
-    box-shadow: 0 0 0 1px transparent;
+    outline-color: transparent;
   }
   78.57% {
     background-color: transparent;
-    box-shadow: 0 0 0 1px transparent;
+    outline-color: transparent;
   }
   81.43% {
-    background-color: var(--color-selection);
-    box-shadow: 0 0 0 1px var(--color-focus);
+    background-color: var(--color-app-mark);
+    outline-color: var(--color-app-ink);
   }
   100% {
-    background-color: var(--color-selection);
-    box-shadow: 0 0 0 1px var(--color-focus);
+    background-color: var(--color-app-mark);
+    outline-color: var(--color-app-ink);
   }
 }
 
@@ -406,10 +412,6 @@
         .story-scene p {
           font-size: 16px;
           line-height: 1.4;
-        }
-        .story-picture {
-          transform-origin: top center;
-          zoom: 0.82;
         }
       }
     }

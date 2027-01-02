@@ -11,7 +11,7 @@ interface StrokeIconProps extends IconProps {
 }
 
 /** Decorative line icon that takes the current text color. */
-function StrokeIcon({ size = 24, strokeWidth, className, children }: StrokeIconProps) {
+export function StrokeIcon({ size = 24, strokeWidth, className, children }: StrokeIconProps) {
   return (
     <svg
       width={size}
@@ -27,14 +27,6 @@ function StrokeIcon({ size = 24, strokeWidth, className, children }: StrokeIconP
     >
       {children}
     </svg>
-  )
-}
-
-export function CheckIcon(props: IconProps) {
-  return (
-    <StrokeIcon strokeWidth={4} {...props}>
-      <path d="M5 12l5 5 9-10" />
-    </StrokeIcon>
   )
 }
 

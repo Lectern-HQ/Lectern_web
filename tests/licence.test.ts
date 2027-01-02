@@ -24,6 +24,10 @@ describe('fetchLicence', () => {
     expect(await fetchLicence('cs', respond(410, { error: 'session_expired' }))).toEqual({ status: 'expired' })
   })
 
+  it('reports a plan that is not active or not paid', async () => {
+    expect(await fetchLicence('cs', respond(409, { error: 'not_paid' }))).toEqual({ status: 'inactive' })
+  })
+
   it.each([
     ['an error status', respond(404)],
     ['a body without a key', respond(200, { plan: 'monthly' })],
@@ -52,7 +56,16 @@ describe('recoverLicence', () => {
   })
 
   it.each([
-    ['a refusal for the purchase', respond(409, { error: 'payment_reversed' })],
+    ['a plan that is not active', 409, 'subscription_inactive', 'inactive'],
+    ['a paused plan', 409, 'subscription_paused', 'inactive'],
+    ['a payment still clearing', 202, 'processing', 'processing'],
+    ['too many tries', 429, 'too_many_requests', 'tooManyTries'],
+  ])('tells %s apart from a service it cannot reach', async (_case, code, error, status) => {
+    expect(await recoverLicence('a@b.c', '1234-5678', respond(code, { error }))).toEqual({ status })
+  })
+
+  it.each([
+    ['an error of the service', respond(502, { error: 'upstream_error' })],
     ['a body without a key', respond(200, { plan: 'monthly' })],
     ['a network failure', vi.fn(async () => Promise.reject(new Error('offline')))],
   ])('fails on %s', async (_case, fetcher) => {
