@@ -24,13 +24,13 @@ function DownloadOption({ href, label, requirement }: { href: string; label: str
   )
 }
 
-/** The downloads side by side over the whole width, and stacked on a phone; one quiet label while downloads are closed */
+/** The downloads side by side, equally wide, and stacked over the whole width on a phone; one quiet label while downloads are closed */
 export function DownloadOptions({ macUrl, windowsUrl }: DownloadOptionsProps) {
   if (!macUrl) return <span className="text-sm text-muted">{DOWNLOADS_CLOSED_LABEL}</span>
 
   return (
     <div className="flex flex-col gap-5 text-sm text-muted">
-      <div className="grid auto-cols-fr grid-flow-col gap-x-7 gap-y-6 max-compact:grid-flow-row">
+      <div className="grid auto-cols-[18rem] grid-flow-col gap-x-7 gap-y-6 max-compact:auto-cols-fr max-compact:grid-flow-row">
         <DownloadOption href={macUrl} label={DOWNLOAD.mac} requirement={MAC_REQUIREMENT} />
         {windowsUrl && <DownloadOption href={windowsUrl} label={DOWNLOAD.windows} requirement={WINDOWS_REQUIREMENT} />}
       </div>
