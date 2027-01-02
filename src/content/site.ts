@@ -37,7 +37,7 @@ export function downloadUrlFor(downloadsOpen: boolean, url: string | null = rele
 }
 
 /** Size of the Mac DMG in MB, shown on its requirement line; set it at each release, null leaves it out */
-export const MAC_DOWNLOAD_MB: number | null = 58
+export const MAC_DOWNLOAD_MB: number | null = 57
 
 /** Size of the Windows installer in MB, shown on its requirement line; set it at each release, null leaves it out */
 export const WINDOWS_DOWNLOAD_MB: number | null = 28
