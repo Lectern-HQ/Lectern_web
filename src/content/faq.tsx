@@ -11,15 +11,15 @@ export interface FaqEntry {
   answer: ReactNode
 }
 
-/** How to check a downloaded DMG against `dmgSha256`, the hash the hero shows under Download for Mac */
+/** How to check a downloaded DMG against `dmgSha256` */
 export function checkDownloadEntry(dmgSha256: string): FaqEntry {
   return {
     question: 'How can I check the Mac download?',
     answer: (
       <>
         Open Terminal, type <code className="font-mono text-[0.85em]">shasum -a 256 </code> with a space after it, drag
-        the downloaded file onto the window and press Return. It should print the SHA-256 shown at the top of this
-        page, under Download for Mac: <code className="font-mono text-[0.85em] break-all">{dmgSha256}</code>. If it prints
+        the downloaded file onto the window and press Return. It should print this SHA-256:{' '}
+        <code className="font-mono text-[0.85em] break-all">{dmgSha256}</code>. If it prints
         anything else, delete the file and write to{' '}
         <TextLink inline href={`mailto:${SITE.supportEmail}`}>
           {SITE.supportEmail}
