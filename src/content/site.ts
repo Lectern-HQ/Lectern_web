@@ -90,9 +90,9 @@ export const SALES_OPEN = true
  * commit that sets SALES_OPEN to true.
  */
 export const CHECKOUT_LINKS: Record<PlanId, string | null> = {
-  monthly: 'https://buy.stripe.com/fZueVd3j7a2b4Pn48TfMA05',
-  semester: 'https://buy.stripe.com/cNicN51aZ0rB1DbeNxfMA06',
-  yearly: 'https://buy.stripe.com/8x2fZh5rf4HRchP5cXfMA07',
+  monthly: 'https://buy.stripe.com/dRm8wP2f3b6fbdLcFpfMA08',
+  semester: 'https://buy.stripe.com/4gM00j5rfden3Lj0WHfMA09',
+  yearly: 'https://buy.stripe.com/00w9AT5rf1vFchPdJtfMA0a',
 }
 
 /** Stripe's customer portal: buyers sign in with their email to change card or cancel; the app opens the same page */

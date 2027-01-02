@@ -14,7 +14,7 @@
     {
       "id": "monthly",
       "name": "Monthly",
-      "amount": 10,
+      "amount": 5,
       "months": 1,
       "per": "a month",
       "note": "Pay month by month and stop whenever you like."
@@ -22,7 +22,7 @@
     {
       "id": "semester",
       "name": "Semester",
-      "amount": 50,
+      "amount": 25,
       "months": 6,
       "per": "every 6 months",
       "note": "{perMonth} a month, saves {saving}. One payment covers a whole semester."
@@ -31,7 +31,7 @@
       "id": "yearly",
       "name": "Yearly",
       "badge": "Best value",
-      "amount": 90,
+      "amount": 45,
       "months": 12,
       "per": "a year",
       "note": "{perMonth} a month, saves {saving}."
