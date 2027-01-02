@@ -6,8 +6,8 @@ import { HeroFlow } from './HeroFlow'
 
 export function Hero() {
   return (
-    <section className="relative flex min-h-[860px] flex-col px-8 pb-[calc(var(--slant)+48px)]">
-      <div id={SECTION_IDS.top} className="flex flex-1 flex-col justify-center py-10">
+    <section className="relative z-10 px-8">
+      <div id={SECTION_IDS.top} className="pt-10 pb-[clamp(80px,7.5vw,112px)]">
         <h1 className="max-w-[11ch] animate-rise type-display">{HERO.title}</h1>
         <HeroFlow />
       </div>
