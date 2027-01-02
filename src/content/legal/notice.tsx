@@ -58,9 +58,9 @@ export const LEGAL_NOTICE: LegalDocument = {
             <li>Voice detection: Silero VAD, under the MIT licence.</li>
             <li>Speech engine: whisper.cpp, under the MIT licence.</li>
             <li>
-              Recording download: yt-dlp, released into the public domain under the Unlicense. The macOS build Lectern
-              includes is a separate program that also contains GPLv3+ code, so that program as a whole is under the GNU
-              GPL version 3 or later. Its source is at github.com/yt-dlp/yt-dlp.
+              Recording download: yt-dlp, released into the public domain under the Unlicense. The macOS and Windows
+              builds Lectern includes are separate programs that also contain GPLv3+ code, so each as a whole is under
+              the GNU GPL version 3 or later. Its source is at github.com/yt-dlp/yt-dlp.
             </li>
             <li>Audio conversion: FFmpeg, under the GNU LGPL version 2.1.</li>
             <li>Application framework: Tauri, under the MIT or Apache 2.0 licence.</li>

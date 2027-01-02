@@ -19,11 +19,12 @@ describe('privacy policy', () => {
   const sent = section(PRIVACY_POLICY, 'What Lectern sends over the internet')
   const website = section(PRIVACY_POLICY, 'This website')
 
-  it('says the key and the free lecture count stay on the Mac, the count in the Keychain', () => {
+  it('says the key and the free lecture count stay on the computer, the count in the Keychain or Credential Manager', () => {
     const local = section(PRIVACY_POLICY, 'What stays on your computer')
 
     expect(local).toContain('your licence key')
     expect(local).toContain('Keychain')
+    expect(local).toContain('Windows Credential Manager')
     expect(local).toContain(`${PRICING.freeLectures} free lectures`)
     expect(local).toContain('checking it sends nothing')
   })
@@ -63,7 +64,8 @@ describe('terms of use', () => {
   it('says a Monthly or Yearly key is renewed within the grace days, and falls back to the free lectures', () => {
     const licence = section(TERMS_OF_USE, 'Your licence')
 
-    expect(licence).toContain('checked on your Mac')
+    expect(licence).toContain('checked on your computer')
+    expect(licence).toContain(`${PRICING.macsPerLicence} computers, Mac or Windows`)
     expect(licence).toContain(`${LICENCE.renewalGraceDays} days`)
     expect(licence).toContain('free lectures you have left')
   })

@@ -6,6 +6,8 @@ import type { ReleaseInfo } from '../src/content/releaseInfo.ts'
 /** Written by the app's scripts/publish-update.sh; the app's updater reads it, so its path and format stay as they are. */
 const FEED_PATH = 'public/updates/latest.json'
 const PLATFORM = 'darwin-aarch64'
+/** The Windows entry, whose url is the installer itself; the app's release script adds it from 0.4.2 */
+const WINDOWS_PLATFORM = 'windows-x86_64'
 const UPDATE_ARCHIVE_SUFFIX = '.app.tar.gz'
 const DMG_SUFFIX = '.dmg'
 /** The DMG's link, which the app's release script writes next to the archive's url */
@@ -49,12 +51,24 @@ function dmgSha256From(platform: Record<string, unknown>): string {
   return hash
 }
 
+/** The Windows installer's link, or null for a feed without a Windows entry; a bad one fails the build. */
+function windowsUrlFrom(platforms: Record<string, unknown>): string | null {
+  const windows = platforms[WINDOWS_PLATFORM]
+  if (windows === undefined) return null
+  const url = isRecord(windows) ? windows.url : undefined
+  if (typeof url !== 'string' || !URL.canParse(url) || new URL(url).protocol !== 'https:') {
+    throw new Error(`${FEED_PATH}: platforms.${WINDOWS_PLATFORM}.url must be an https link`)
+  }
+  return url
+}
+
 /** Turns the parsed update feed into what the site shows; throws on anything missing. */
 export function parseRelease(feed: unknown): ReleaseInfo {
   if (!isRecord(feed) || typeof feed.version !== 'string' || typeof feed.pub_date !== 'string') {
     throw new Error(`${FEED_PATH}: missing version or pub_date`)
   }
-  const platform = isRecord(feed.platforms) ? feed.platforms[PLATFORM] : undefined
+  const platforms = isRecord(feed.platforms) ? feed.platforms : {}
+  const platform = platforms[PLATFORM]
   if (!isRecord(platform) || typeof platform.url !== 'string') {
     throw new Error(`${FEED_PATH}: missing platforms.${PLATFORM}.url`)
   }
@@ -63,6 +77,7 @@ export function parseRelease(feed: unknown): ReleaseInfo {
     publishedAt: feed.pub_date,
     dmgUrl: dmgUrlFrom(platform, platform.url),
     dmgSha256: dmgSha256From(platform),
+    windowsUrl: windowsUrlFrom(platforms),
   }
 }
 

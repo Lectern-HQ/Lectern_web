@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { DOCUMENT_NAV } from '../../content/legal'
 import { RELEASE } from '../../content/site'
 import { usePageTitle } from '../../hooks/usePageTitle'
-import { ROUTES, SECTION_IDS } from '../../routes'
+import { DOWNLOAD_PAGE, ROUTES, SECTION_IDS } from '../../routes'
 import { Container } from '../ui/Container'
 import { LegalFooter } from './LegalFooter'
 import { SiteHeader } from './SiteHeader'
@@ -24,7 +24,7 @@ export function DocumentPage({ title, subtitle, children }: DocumentPageProps) {
         <SiteHeader
           homeHref={ROUTES.home}
           links={DOCUMENT_NAV}
-          downloadHref={RELEASE.downloadUrl}
+          downloadHref={RELEASE.downloadUrl && DOWNLOAD_PAGE}
           downloadLabel="Download"
         />
       </Container>

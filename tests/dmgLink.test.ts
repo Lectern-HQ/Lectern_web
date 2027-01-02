@@ -51,6 +51,7 @@ describe('the DMG hash', () => {
       publishedAt: '2026-10-29T12:00:00Z',
       dmgUrl: `${RELEASE_URL}/Lectern_0.2.0_aarch64.dmg`,
       dmgSha256: DMG_SHA256,
+      windowsUrl: null,
     })
   })
 
@@ -64,5 +65,31 @@ describe('the DMG hash', () => {
     ['not a string', 42],
   ])('fails the build when dmg_sha256 is %s', (_case, hash) => {
     expect(() => parseRelease(feedWith({ dmg_sha256: hash }))).toThrow(/dmg_sha256/)
+  })
+})
+
+describe('the Windows installer link', () => {
+  const installer = `${RELEASE_URL}/Lectern_windows_setup.exe`
+
+  /** feedWith plus a windows-x86_64 entry */
+  function withWindows(entry: unknown) {
+    const feed = feedWith({})
+    return { ...feed, platforms: { ...feed.platforms, 'windows-x86_64': entry } }
+  }
+
+  it('is the url of the feed\'s windows-x86_64 entry', () => {
+    expect(parseRelease(withWindows({ url: installer, signature: 'sig' })).windowsUrl).toBe(installer)
+  })
+
+  it('is null in a feed without a Windows entry', () => {
+    expect(parseRelease(feedWith({})).windowsUrl).toBeNull()
+  })
+
+  it.each([
+    ['not an object', 'x'],
+    ['without a url', { signature: 'sig' }],
+    ['not https', { url: 'http://example.com/Lectern_windows_setup.exe' }],
+  ])('fails the build when the entry is %s', (_case, entry) => {
+    expect(() => parseRelease(withWindows(entry))).toThrow(/windows-x86_64/)
   })
 })

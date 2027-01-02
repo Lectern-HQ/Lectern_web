@@ -11,7 +11,7 @@ export function YoursSection() {
         <div className="reveal flex min-w-0 flex-[1_1_380px] flex-col gap-6">
           <h2 className="type-headline text-balance">{YOURS.title}</h2>
           <p className="max-w-[38ch] text-haze">
-            Your lectures and transcripts live on your Mac, in a folder you choose. Nobody has to sign up, and nobody
+            Your lectures and transcripts live on your computer, in a folder you choose. Nobody has to sign up, and nobody
             else reads them. The details are in the{' '}
             <TextLink inline href={ROUTES.privacy} className="text-on-accent">
               privacy policy

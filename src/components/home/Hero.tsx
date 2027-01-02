@@ -1,6 +1,7 @@
 import { HERO } from '../../content/home'
-import { RELEASE, freeTrialNote, releaseSummary } from '../../content/site'
+import { RELEASE, freeTrialNote } from '../../content/site'
 import { SECTION_IDS } from '../../routes'
+import { DownloadOptions } from './DownloadOptions'
 import { HeroFlow } from './HeroFlow'
 
 export function Hero() {
@@ -13,15 +14,9 @@ export function Hero() {
 
       <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
         <p className="max-w-[36ch] animate-rise type-lede [animation-delay:.25s]">{HERO.lede}</p>
-        <div className="flex animate-rise flex-col items-start gap-3 [animation-delay:.4s]">
+        <div id={SECTION_IDS.download} className="flex scroll-mt-28 animate-rise flex-col items-start gap-4 [animation-delay:.4s]">
           <span className="text-[17px] font-medium">{freeTrialNote()}</span>
-          <span className="text-sm text-muted">{releaseSummary()}</span>
-          {RELEASE.downloadSha256 && (
-            <span className="max-w-full text-xs text-muted">
-              {HERO.checksumLabel}{' '}
-              <code className="font-mono break-all select-all">{RELEASE.downloadSha256}</code>
-            </span>
-          )}
+          <DownloadOptions macUrl={RELEASE.downloadUrl} macSha256={RELEASE.downloadSha256} windowsUrl={RELEASE.windowsUrl} />
         </div>
       </div>
     </section>

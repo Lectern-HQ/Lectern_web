@@ -17,8 +17,12 @@ export const SECTION_IDS = {
   pricing: 'pricing',
   yours: 'yours',
   faq: 'faq',
+  download: 'download',
 } as const
 
 export function anchor(id: string): string {
   return `#${id}`
 }
+
+/** The home page's download block, where every download button of the other pages goes, so a visitor picks their system */
+export const DOWNLOAD_PAGE = `${ROUTES.home}${anchor(SECTION_IDS.download)}`

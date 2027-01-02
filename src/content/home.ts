@@ -11,9 +11,29 @@ export const HOME_NAV: readonly NavItem[] = [
   { label: 'Questions', href: anchor(SECTION_IDS.faq) },
 ]
 
+/** The download block's words; the requirement lines are in site.ts */
+export const DOWNLOAD = {
+  mac: 'Download for Mac',
+  windows: 'Download for Windows',
+  /** The header's button, which jumps to the block so each visitor picks their system */
+  header: 'Download',
+  windowsProcessor: 'Needs an Intel or AMD processor with AVX2, as most PCs from 2015 onward have. Not for ARM PCs.',
+} as const
+
+/**
+ * The Windows installer is signed, but Windows SmartScreen may still warn before it runs while Lectern is new. The
+ * note under the Windows button and the FAQ entry both come from here; remove both once the warning no longer shows.
+ */
+export const WINDOWS_WARNING = {
+  note: 'Windows may say it protected your PC while Lectern is new. Choose More info, check that the publisher is Luca Martinet, then choose Run anyway.',
+  question: 'Windows says it protected my PC. What do I do?',
+  answer:
+    'Windows can show this for new apps it does not know well yet, even though the Lectern installer is signed. Choose More info and check that the publisher is Luca Martinet. If it is, choose Run anyway and the installer starts. If it is not, do not run the file. The warning can show again after an update.',
+} as const
+
 export const HERO = {
   title: 'Your lecture, written down.',
-  /** Shown before the DMG's SHA-256, under the release summary */
+  /** Shown before the DMG's SHA-256, under the Mac download */
   checksumLabel: 'SHA-256',
   lede: 'Give Lectern the recording. It writes down everything your teacher said, with the time next to every passage. Search it, skim it, quote it.',
   recording: { title: 'Macroeconomics, week 6', duration: '1 h 45 min' },
@@ -71,7 +91,7 @@ export const YOURS = {
   actions: [
     { title: 'Copy it.', body: 'Paste a passage straight into your notes.' },
     { title: 'Export it.', body: 'As plain text or as subtitles.' },
-    { title: 'Keep it.', body: 'Saved on your Mac, with the date and the language.' },
+    { title: 'Keep it.', body: 'Saved on your computer, with the date and the language.' },
   ],
 } as const
 
