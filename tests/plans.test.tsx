@@ -27,9 +27,9 @@ describe('PLANS', () => {
     const html = renderToStaticMarkup(<PlanCard plan={semester!} />)
 
     expect(html).toContain('>Semester</h3>')
-    expect(html).toContain('>50</span>')
+    expect(html).toContain('>25</span>')
     expect(html).toContain('every 6 months')
-    expect(html).toContain('€8.33 a month, saves €10.')
+    expect(html).toContain('€4.17 a month, saves €5.')
   })
 })
 

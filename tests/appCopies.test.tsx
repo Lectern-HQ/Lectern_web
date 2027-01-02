@@ -9,8 +9,8 @@ import { CUSTOMER_PORTAL_URL, LANGUAGES, LICENCE, PRICING, SITE, VAT_NOTE } from
 /** The plan notes as the design writes them, the Semester and Yearly ones worked out from the prices */
 const DESIGN_NOTES = {
   monthly: 'Pay month by month and stop whenever you like.',
-  semester: '€8.33 a month, saves €10. One payment covers a whole semester.',
-  yearly: '€7.50 a month, saves €30.',
+  semester: '€4.17 a month, saves €5. One payment covers a whole semester.',
+  yearly: '€3.75 a month, saves €15.',
 }
 
 describe("the copy of the app's plans", () => {

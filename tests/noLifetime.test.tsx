@@ -34,14 +34,14 @@ describe('the Lifetime plan', () => {
 describe('the prices in words', () => {
   it('lists the three plans in the FAQ', () => {
     expect(FAQ[0].answer).toBe(
-      'Your first 3 lectures are free. After that you choose a plan: €10 a month, €50 every 6 months or €90 a year. Your transcripts stay yours either way.',
+      'Your first 3 lectures are free. After that you choose a plan: €5 a month, €25 every 6 months or €45 a year. Your transcripts stay yours either way.',
     )
   })
 
   it('lists the three plans, and that they all renew, in the terms', () => {
     const plans = html(TERMS_OF_USE.sections.find((section) => section.heading === 'Plans and payment')?.body)
 
-    expect(plans).toContain('Monthly at €10 per month, Semester at €50 every 6 months, or Yearly at €90 per year.')
+    expect(plans).toContain('Monthly at €5 per month, Semester at €25 every 6 months, or Yearly at €45 per year.')
     expect(plans).toContain('Monthly, Semester and Yearly plans renew until you cancel.')
   })
 })
